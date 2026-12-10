@@ -1,0 +1,56 @@
+import { useEffect, useRef, useState } from 'react';
+import { registerSW } from 'virtual:pwa-register';
+import type { UpdateState } from './shared/update';
+
+export function UpdateButton() {
+  return window.desktop ? <DesktopUpdate /> : <WebUpdate />;
+}
+
+function DesktopUpdate() {
+  const [state, setState] = useState<UpdateState>({ status: 'idle' });
+
+  useEffect(() => {
+    const unsubscribe = window.desktop!.onUpdateState(setState);
+    void window.desktop!.getUpdateState().then(setState);
+    return unsubscribe;
+  }, []);
+
+  const apply = () => void window.desktop!.applyUpdate();
+  switch (state.status) {
+    case 'checking':
+      return <span>Checking for updates…</span>;
+    case 'current':
+      return <span>Up to date</span>;
+    case 'downloading':
+      return <span>Downloading v{state.version}…</span>;
+    case 'ready':
+      return <button onClick={apply}>v{state.version} is ready. Restart to install</button>;
+    case 'manual':
+      return <button onClick={apply}>v{state.version} is out. Download it</button>;
+    case 'error':
+      return (
+        <button title={state.message} onClick={() => void window.desktop!.checkForUpdates()}>
+          Update check failed. Try again
+        </button>
+      );
+    default:
+      return null;
+  }
+}
+
+function WebUpdate() {
+  const [waiting, setWaiting] = useState(false);
+  const update = useRef<((reload?: boolean) => Promise<void>) | null>(null);
+
+  useEffect(() => {
+    if (update.current) return;
+    update.current = registerSW({
+      onNeedRefresh: () => setWaiting(true),
+      onRegisteredSW: (_url, registration) => {
+        if (registration) setInterval(() => void registration.update(), 60 * 60 * 1000);
+      },
+    });
+  }, []);
+
+  return waiting ? <button onClick={() => void update.current?.(true)}>A new version is ready. Reload</button> : null;
+}
