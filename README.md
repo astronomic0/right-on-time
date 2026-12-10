@@ -5,7 +5,8 @@ A minimal, tactile clock app for Mac and the web.
 **Web:** <https://astronomic0.github.io/right-on-time/>
 **Mac:** [latest release](https://github.com/astronomic0/right-on-time/releases/latest)
 
-This is an early version. See [`PLAN.md`](./PLAN.md) for what is coming and
+So far: a big clock with a tactile dial and button, light and dark looks, and
+mechanical sounds. This is an early version. See [`PLAN.md`](./PLAN.md) for what is coming and
 [`CHANGELOG.md`](./CHANGELOG.md) for what has changed.
 
 ## Install on Mac

@@ -12,7 +12,7 @@ function createWindow() {
     width: 980,
     height: 640,
     minWidth: 420,
-    minHeight: 320,
+    minHeight: 480,
     titleBarStyle: 'hiddenInset',
     backgroundColor: '#0d0d0f',
     show: false,
@@ -21,6 +21,8 @@ function createWindow() {
       contextIsolation: true,
       sandbox: true,
       nodeIntegration: false,
+      // Scrolling the dial should click even before the first mouse press.
+      autoplayPolicy: 'no-user-gesture-required',
     },
   });
   window.once('ready-to-show', () => window?.show());

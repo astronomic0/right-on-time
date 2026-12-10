@@ -1,5 +1,17 @@
 # Manual
 
+## Clock
+
+| To | Do this |
+|---|---|
+| Change the accent color | Drag or scroll the dial, or focus it and use the arrow keys |
+| Show or hide seconds | Press the button, or **S** |
+| Switch 12 / 24 hour | Click **12h** / **24h**, or **H** |
+| Change appearance | Click **Auto** / **Light** / **Dark**, or **T**. Auto follows your Mac |
+| Turn sound off or on | Click **Sound on** / **Sound off**, or **M** |
+
+Controls fade after a few seconds without input. Your choices are remembered.
+
 ## Updates
 
 The app checks for a new version when it opens and once a day. You can also

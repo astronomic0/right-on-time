@@ -7,4 +7,5 @@ license.
 |---|---|
 | Electron (Mac app) | MIT; bundled Chromium and Node.js notices ship inside the app |
 | React and React DOM | MIT |
+| Three.js | MIT |
 | Workbox (web app) | MIT |

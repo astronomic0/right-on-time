@@ -21,6 +21,21 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.1.0 — 2026-12-10
+
+### Added
+
+- **A clock.** Huge numbers that roll as the time changes, with the date underneath. Choose 12 or 24 hour.
+- **A dial you can turn.** Drag it or scroll over it to pick one of eight accent colors.
+- **A seconds button.** Press it to show or hide seconds.
+- **Light and dark.** The app follows your Mac, or you can choose one yourself.
+- **Mechanical sounds.** The dial and buttons click. You can turn sound off.
+- **Keyboard shortcuts.** S for seconds, H for 12 or 24 hour, T for appearance, M for sound.
+
+### Changed
+
+- **Controls fade away** after a few seconds, leaving just the time. Move the mouse to bring them back.
+
 ## 1.0.0 — 2026-12-10
 
 ### Added

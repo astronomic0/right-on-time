@@ -24,12 +24,12 @@ function DesktopUpdate() {
     case 'downloading':
       return <span>Downloading v{state.version}…</span>;
     case 'ready':
-      return <button onClick={apply}>v{state.version} is ready. Restart to install</button>;
+      return <button className="pill" onClick={apply}>v{state.version} is ready. Restart to install</button>;
     case 'manual':
-      return <button onClick={apply}>v{state.version} is out. Download it</button>;
+      return <button className="pill" onClick={apply}>v{state.version} is out. Download it</button>;
     case 'error':
       return (
-        <button title={state.message} onClick={() => void window.desktop!.checkForUpdates()}>
+        <button className="pill" title={state.message} onClick={() => void window.desktop!.checkForUpdates()}>
           Update check failed. Try again
         </button>
       );
@@ -52,5 +52,5 @@ function WebUpdate() {
     });
   }, []);
 
-  return waiting ? <button onClick={() => void update.current?.(true)}>A new version is ready. Reload</button> : null;
+  return waiting ? <button className="pill" onClick={() => void update.current?.(true)}>A new version is ready. Reload</button> : null;
 }
