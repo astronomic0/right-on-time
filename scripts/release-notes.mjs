@@ -9,7 +9,8 @@ export function notesFor(changelog, version) {
     .slice(1)
     .find((s) => s.startsWith(`${version} `));
   if (!section) throw new Error(`CHANGELOG.md has no entry for ${version}`);
-  return section.slice(section.indexOf('\n')).trim();
+  // GitHub shows single newlines as line breaks, so rejoin wrapped lines.
+  return section.slice(section.indexOf('\n')).trim().replace(/\n[ \t]+(?![-*] )/g, ' ');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
