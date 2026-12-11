@@ -24,6 +24,18 @@ Timers ring with the window closed, but not if you quit the app or the Mac is as
 
 **Space** starts and stops, **L** records a lap, **R** resets when stopped. **Copy laps** puts them on the clipboard.
 
+## Style
+
+**Style** at the bottom opens themes, clock faces, sound packs, your saved looks and backup. To make your own theme, pick the closest one, then **+ Make my own from this** and change any color. **T** steps through themes.
+
+**Save look** stores the current theme, face, sounds and time format. Click a saved look to switch to it.
+
+**Export to a file** saves your settings, themes, presets, alarms and cities. **Import a file** replaces them with the file's contents.
+
+## Timer presets and sequences
+
+On the Timer screen, click a preset or a sequence to start it. **+ Save** keeps the current length as a preset, **+ Sequence** builds a chain of steps, and **Edit** lets you delete presets or change sequences.
+
 ## Alarms
 
 **+ New alarm** sets a time, an optional name, repeat days and how it is turned off. Click an alarm to edit or delete it; the switch turns it on and off. With no days chosen it rings once.
@@ -45,7 +57,7 @@ The clock icon at the top of the screen shows the next timer to finish. Click it
 | Change the accent color | Drag or scroll the dial, or focus it and use the arrow keys |
 | Show or hide seconds | Press the button, or **S** |
 | Switch 12 / 24 hour | Click **12h** / **24h**, or **H** |
-| Change appearance | Click **Auto** / **Light** / **Dark**, or **T**. Auto follows your Mac |
+| Change appearance | **Style**, or **T**. The Auto theme follows your Mac |
 | Turn clicks off or on | Click **Clicks on** / **Clicks off**, or **M** |
 
 Controls fade after a few seconds without input. Your choices are remembered.

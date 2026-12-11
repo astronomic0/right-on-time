@@ -63,7 +63,10 @@ function createWindow() {
   });
   window.on('closed', () => (window = null));
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-  window.webContents.on('will-navigate', (event) => event.preventDefault());
+  // The page may reload itself (after importing a backup) but never go elsewhere.
+  window.webContents.on('will-navigate', (event) => {
+    if (event.url !== window?.webContents.getURL()) event.preventDefault();
+  });
   void window.loadFile(path.join(__dirname, '../desktop/index.html'));
 }
 

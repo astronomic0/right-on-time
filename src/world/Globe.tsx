@@ -50,15 +50,17 @@ interface Props {
   focus: City | undefined;
   color: string;
   dark: boolean;
+  ocean: string;
+  land: string;
   label: (city: City) => string;
 }
 
 /** Drag to spin. The lit half is where it is currently day. */
-export function Globe({ cities, focus, color, dark, label }: Props) {
+export function Globe({ cities, focus, color, dark, ocean, land: ground, label }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const labels = useRef(new Map<string, HTMLSpanElement>());
-  const live = useRef({ cities, color, dark });
-  live.current = { cities, color, dark };
+  const live = useRef({ cities, color, dark, ocean, ground });
+  live.current = { cities, color, dark, ocean, ground };
   const aim = useRef({ x: rad(focus?.lat ?? 20), y: -Math.PI / 2 - rad(focus?.lon ?? 0) });
   const [failed, setFailed] = useState(false);
 
@@ -137,12 +139,12 @@ export function Globe({ cities, focus, color, dark, label }: Props) {
     let drawn = '';
     const draw = () => {
       frame = requestAnimationFrame(draw);
-      const { cities: list, color: accent, dark: isDark } = live.current;
+      const { cities: list, color: accent, dark: isDark, ocean: sea, ground: soil } = live.current;
       const size = Math.min(element.clientWidth, element.clientHeight);
       globe.rotation.x += (aim.current.x - globe.rotation.x) * 0.15;
       globe.rotation.y += (aim.current.y - globe.rotation.y) * 0.15;
       // Redraw only when something visible changed.
-      const state = [size, globe.rotation.x.toFixed(3), globe.rotation.y.toFixed(3), accent, isDark, list.map((c) => c.name), Math.floor(Date.now() / 60_000)].join();
+      const state = [size, globe.rotation.x.toFixed(3), globe.rotation.y.toFixed(3), accent, isDark, sea, soil, list.map((c) => c.name), Math.floor(Date.now() / 60_000)].join();
       if (state === drawn || !size) return;
       drawn = state;
       renderer.setSize(element.clientWidth, element.clientHeight, false);
@@ -150,8 +152,8 @@ export function Globe({ cities, focus, color, dark, label }: Props) {
       camera.updateProjectionMatrix();
       const sun = subsolarPoint(new Date());
       uniforms.sun.value.copy(onSphere(sun.lat, sun.lon));
-      uniforms.ocean.value.set(isDark ? '#1d2230' : '#b9cbd8');
-      uniforms.ground.value.set(isDark ? '#8c93a6' : '#f6f2e8');
+      uniforms.ocean.value.set(sea);
+      uniforms.ground.value.set(soil);
       uniforms.night.value = isDark ? 0.22 : 0.42;
       pinPaint.color.set(accent);
       pins.clear();

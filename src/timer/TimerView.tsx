@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { formatRemaining, formatSeconds, parseDuration } from '../lib/duration';
 import { sounds } from '../lib/sound';
+import { TimerPresets } from '../presets/TimerPresets';
 import { Dial } from '../three/Dial';
 import { PushButton } from '../three/PushButton';
 import { Control } from '../ui/Control';
@@ -17,11 +18,13 @@ export function TimerView({ timers: t, color, body }: { timers: Timers; color: s
   const running = timer.endsAt !== null;
   const left = model.remainingAt(timer, t.now);
   const text = formatRemaining(left);
+  const step = timer.steps?.[timer.index ?? 0];
 
+  const askToNotify = () => {
+    if (!window.desktop && typeof Notification !== 'undefined' && Notification.permission === 'default') void Notification.requestPermission();
+  };
   const toggle = () => {
-    if (!running && !window.desktop && typeof Notification !== 'undefined' && Notification.permission === 'default') {
-      void Notification.requestPermission();
-    }
+    if (!running) askToNotify();
     t.change(timer.id, running ? model.pause : model.start);
   };
   const reset = () => t.change(timer.id, model.reset);
@@ -46,6 +49,17 @@ export function TimerView({ timers: t, color, body }: { timers: Timers; color: s
     const rest = t.timers.filter((x) => x.id !== timer.id);
     t.setTimers(rest);
     t.select(rest[0]!.id);
+  };
+
+  /** One tap sets and starts. An untouched timer is reused; otherwise a new one is added. */
+  const startPreset = (what: model.Step[] | number) => {
+    const reuse = model.isFresh(timer) || t.timers.length >= MAX_TIMERS;
+    const id = reuse ? timer.id : Math.max(...t.timers.map((x) => x.id)) + 1;
+    const next = model.start(typeof what === 'number' ? model.create(id, what) : model.fromSteps(id, what), Date.now());
+    t.setTimers((list) => (reuse ? list.map((x) => (x.id === id ? next : x)) : [...list, next]));
+    t.select(id);
+    askToNotify();
+    sounds.press();
   };
 
   useShortcuts({ ' ': toggle, r: reset, enter: edit });
@@ -85,7 +99,7 @@ export function TimerView({ timers: t, color, body }: { timers: Timers; color: s
             </form>
           )}
           <div className="sub">
-            {draft !== null ? 'Try 25, 1:30 or 1h 20m, then press Return' : left <= 0 ? 'Time is up. Counting up.' : `of ${formatSeconds(timer.duration / 1000)}`}
+            {draft !== null ? 'Try 25, 1:30 or 1h 20m, then press Return' : left <= 0 ? 'Time is up. Counting up.' : step ? `${step.name || 'Step'} · ${(timer.index ?? 0) + 1} of ${timer.steps!.length}` : `of ${formatSeconds(timer.duration / 1000)}`}
           </div>
           <div className="chips">
             {t.timers.length > 1 &&
@@ -106,6 +120,7 @@ export function TimerView({ timers: t, color, body }: { timers: Timers; color: s
               </button>
             )}
           </div>
+          <TimerPresets current={timer.duration} onStart={startPreset} />
         </div>
       </main>
       <div className="controls chrome">
@@ -117,7 +132,7 @@ export function TimerView({ timers: t, color, body }: { timers: Timers; color: s
             valueText={formatSeconds(timer.duration / 1000)}
             color={color}
             body={body}
-            onTurn={(steps) => !running && t.change(timer.id, (x) => model.nudge(x, steps))}
+            onTurn={(steps) => !running && !timer.steps && t.change(timer.id, (x) => model.nudge(x, steps))}
           />
         </Control>
         <Control caption={running ? 'Pause' : 'Start'}>

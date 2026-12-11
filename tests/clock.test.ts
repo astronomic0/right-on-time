@@ -23,7 +23,7 @@ describe('parseSettings', () => {
     expect(parseSettings('null')).toEqual(DEFAULTS);
   });
   it('keeps good fields and replaces bad ones', () => {
-    expect(parseSettings('{"showSeconds":true,"accent":99,"theme":"neon"}')).toEqual({ ...DEFAULTS, showSeconds: true });
+    expect(parseSettings('{"showSeconds":true,"accent":99,"theme":"url(x)"}')).toEqual({ ...DEFAULTS, showSeconds: true });
   });
 });
 

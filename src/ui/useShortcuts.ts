@@ -9,7 +9,7 @@ export function useShortcuts(keys: Record<string, () => void>) {
       const target = e.target as HTMLElement;
       if (target.tagName === 'INPUT') return;
       // Nothing else should react while an alarm is on screen.
-      if (document.querySelector('.ringer')) return;
+      if (document.querySelector('.ringer, .scrim')) return;
       if ((e.key === ' ' || e.key === 'Enter') && target.tagName === 'BUTTON') return;
       const action = keys[e.key.toLowerCase()];
       if (!action) return;

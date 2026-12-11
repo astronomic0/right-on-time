@@ -3,6 +3,7 @@ import { clockParts } from '../clock/format';
 import { useNow } from '../clock/useNow';
 import { sounds } from '../lib/sound';
 import { usePersisted } from '../lib/usePersisted';
+import { isDark, type Theme } from '../theme/themes';
 import { useShortcuts } from '../ui/useShortcuts';
 import { CITIES, MAX_CITIES, parseCities, type City } from './cities';
 import { Globe } from './Globe';
@@ -24,7 +25,7 @@ function Face({ hour, minute }: { hour: number; minute: number }) {
   );
 }
 
-export function WorldView({ hour12, color, dark }: { hour12: boolean; color: string; dark: boolean }) {
+export function WorldView({ hour12, color, theme }: { hour12: boolean; color: string; theme: Theme }) {
   const [names, setNames] = usePersisted('cities', (raw) => parseCities(raw, HOME));
   const [view, setView] = usePersisted<(typeof VIEWS)[number]>('world-view', (raw) => VIEWS.find((v) => v === raw) ?? 'Grid');
   const [query, setQuery] = useState('');
@@ -126,7 +127,7 @@ export function WorldView({ hour12, color, dark }: { hour12: boolean; color: str
           )}
           {view === 'Globe' && (
             <>
-              <Globe cities={cities} focus={cities.find((c) => c.name === focus) ?? cities[0]} color={color} dark={dark} label={(c) => `${c.name} ${read(c).time}`} />
+              <Globe cities={cities} focus={cities.find((c) => c.name === focus) ?? cities[0]} color={color} dark={isDark(theme.bg)} ocean={theme.ocean} land={theme.land} label={(c) => `${c.name} ${read(c).time}`} />
               <div className="chips">
                 {cities.map((c) => (
                   <button key={c.name} className="chip" onClick={() => setFocus(c.name)}>

@@ -21,6 +21,24 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.4.0 — 2026-12-10
+
+### Added
+
+- **Themes.** Choose from nine designed looks or make your own, picking the color of everything: background, numbers, accent, dial and buttons, and the globe. Open them with **Style** at the bottom.
+- **Clock faces.** Big, Stacked or Analog, with or without the date.
+- **Sound packs.** Arcade and Soft join Mechanical. Each alarm can have its own.
+- **Timer presets.** One tap sets and starts Tea, Nap, Focus or your own.
+- **Timer sequences.** Chain named steps that run one after another, repeated for as many rounds as you like. Pomodoro and Intervals are ready to try.
+- **Alarm presets.** Save an alarm's settings and reuse them.
+- **My looks.** Save a theme, face, sounds and time format together and switch in one tap.
+- **Backup.** Export your settings, themes, presets, alarms and cities to a file, and import it again.
+
+### Changed
+
+- **The appearance button is now "Style".** The T key steps through all themes.
+- **The dial overrides a theme's accent color.** Choosing a theme again brings its own color back.
+
 ## 1.3.0 — 2026-12-10
 
 ### Added

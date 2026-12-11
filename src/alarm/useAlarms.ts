@@ -25,6 +25,7 @@ export function useAlarms() {
 
   const ringing = alarms.find((a) => model.isRinging(a, now)) ?? null;
   const ringingId = ringing?.id ?? null;
+  const ringingSound = ringing?.sound;
 
   useEffect(() => {
     if (ringingId === null) return;
@@ -33,13 +34,13 @@ export function useAlarms() {
       new Notification('Alarm', { body: 'Right on Time', silent: true });
     }
     const began = Date.now();
-    sounds.ring();
+    sounds.ring(ringingSound);
     const interval = setInterval(() => {
       if (Date.now() - began > RING_FOR) clearInterval(interval);
-      else sounds.ring();
+      else sounds.ring(ringingSound);
     }, 1200);
     return () => clearInterval(interval);
-  }, [ringingId]);
+  }, [ringingId, ringingSound]);
 
   const change = (id: number, edit: (a: model.Alarm, now: number) => model.Alarm) => {
     const at = Date.now();

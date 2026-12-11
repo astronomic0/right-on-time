@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { clockParts } from '../clock/format';
-import type { Settings } from '../lib/settings';
+import { PACKS, type Settings } from '../lib/settings';
 import { sounds } from '../lib/sound';
+import { usePersisted } from '../lib/usePersisted';
+import { nextId } from '../presets/model';
 import * as model from './model';
 import type { Alarms } from './useAlarms';
 
@@ -25,6 +27,7 @@ function when(due: number, hour12: boolean) {
 
 export function AlarmView({ alarms, settings, update }: Props) {
   const [draft, setDraft] = useState<model.Alarm | null>(null);
+  const [presets, setPresets] = usePersisted('alarm-presets', model.parseAlarms);
   const hour12 = settings.hour12;
   const sorted = [...alarms.alarms].sort((a, b) => a.hour * 60 + a.minute - (b.hour * 60 + b.minute));
 
@@ -82,6 +85,39 @@ export function AlarmView({ alarms, settings, update }: Props) {
                 {c.name}
               </button>
             ))}
+          </div>
+          <div className="chips" role="group" aria-label="Sound">
+            <span className="sub">Sound:</span>
+            {[undefined, ...PACKS].map((p) => (
+              <button
+                key={p ?? 'default'}
+                type="button"
+                className={draft.sound === p ? 'chip active' : 'chip'}
+                aria-pressed={draft.sound === p}
+                onClick={() => {
+                  edit({ sound: p });
+                  sounds.ring(p);
+                }}
+              >
+                {p ? p[0]!.toUpperCase() + p.slice(1) : 'App sound'}
+              </button>
+            ))}
+          </div>
+          <div className="chips">
+            <span className="sub">Presets:</span>
+            {presets.map((p) => (
+              <span key={p.id} className="pair">
+                <button type="button" className="chip" onClick={() => edit({ hour: p.hour, minute: p.minute, days: p.days, label: p.label, challenge: p.challenge, sound: p.sound })}>
+                  {p.label || 'Preset'} {two(p.hour)}:{two(p.minute)}
+                </button>
+                <button type="button" className="chip" aria-label="Delete preset" onClick={() => setPresets((list) => list.filter((x) => x.id !== p.id))}>
+                  ×
+                </button>
+              </span>
+            ))}
+            <button type="button" className="chip" onClick={() => setPresets((list) => [...list, { ...draft, id: nextId(list) }])}>
+              + Save as preset
+            </button>
           </div>
           <div className="chips">
             <button className="pill">Save</button>

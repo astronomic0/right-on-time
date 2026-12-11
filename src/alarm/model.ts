@@ -1,3 +1,5 @@
+import { PACKS, type Pack } from '../lib/settings';
+
 export type Challenge = 'none' | 'hold' | 'maths';
 export const CHALLENGES: { id: Challenge; name: string }[] = [
   { id: 'none', name: 'One click' },
@@ -16,6 +18,8 @@ export interface Alarm {
   days: boolean[];
   label: string;
   challenge: Challenge;
+  /** Sound pack for this alarm; the app's own when not set. */
+  sound?: Pack;
   enabled: boolean;
   /** The moment it was switched on or last dealt with; it next rings after this. */
   since: number;
@@ -73,6 +77,7 @@ export function parseAlarms(raw: unknown): Alarm[] {
       Array.isArray(a.days) && a.days.length === 7 &&
       typeof a.label === 'string' &&
       CHALLENGES.some((c) => c.id === a.challenge) &&
-      Number.isFinite(a.since),
+      Number.isFinite(a.since) &&
+      (a.sound === undefined || PACKS.includes(a.sound)),
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import TickWorker from './tick.worker?worker&inline';
 import { usePersisted } from '../lib/usePersisted';
 import { sounds } from '../lib/sound';
-import { isRinging, parseTimers, type Timer } from './model';
+import { advance, isRinging, parseTimers, type Timer } from './model';
 
 /** Sound stops by itself after this; the screen keeps showing the timer. */
 const RING_FOR = 2 * 60_000;
@@ -22,6 +22,13 @@ export function useTimers() {
     worker.onmessage = () => setNow(Date.now());
     return () => worker.terminate();
   }, [running]);
+
+  // Move sequences on to their next step.
+  useEffect(() => {
+    if (!timers.some((t) => advance(t, now) !== t)) return;
+    sounds.step();
+    setTimers((list) => list.map((t) => advance(t, now)));
+  }, [timers, now, setTimers]);
 
   const ringing = timers.filter((t) => isRinging(t, now));
   const ringKey = ringing.map((t) => t.id).join();

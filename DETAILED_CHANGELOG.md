@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.4.0 — 2026-12-10
+
+- A sequence is a timer carrying a list of steps. Each step starts exactly when the previous one ended, so a sleeping Mac catches up on wake. Only the last step rings; earlier ones chime.
+- Theme colors are accepted only as six-digit hex, because they can arrive in an imported file and are applied as CSS.
+- Import validates every section before writing anything. Imported alarms count from the import time, so old ones are not reported as missed. Running timers and the stopwatch are not exported.
+- The Mac app's navigation guard now allows the page to reload itself; it had blocked the reload after an import.
+
 ## 1.3.0 — 2026-12-10
 
 - An alarm stores when it was last armed or handled, and its next time is worked out from that, so time-zone changes are followed.

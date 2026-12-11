@@ -14,24 +14,24 @@ interface Props {
 }
 
 export function ClockView({ settings, update, color, body }: Props) {
-  const accent = ACCENTS[settings.accent]!;
+  const accent = ACCENTS[settings.accent];
   const toggleSeconds = () => update((s) => ({ showSeconds: !s.showSeconds }));
   useShortcuts({ s: toggleSeconds });
   return (
     <>
       <main>
-        <Clock hour12={settings.hour12} showSeconds={settings.showSeconds} />
+        <Clock {...settings} />
       </main>
       <div className="controls chrome">
-        <Control caption={accent.name}>
+        <Control caption={accent?.name ?? 'Theme color'}>
           <Dial
             label="Accent color"
             count={ACCENTS.length}
-            value={settings.accent}
-            valueText={accent.name}
+            value={Math.max(0, settings.accent)}
+            valueText={accent?.name ?? 'Theme color'}
             color={color}
             body={body}
-            onTurn={(steps) => update((s) => ({ accent: wrap(s.accent + steps, ACCENTS.length) }))}
+            onTurn={(steps) => update((s) => ({ accent: wrap(Math.max(0, s.accent) + steps, ACCENTS.length) }))}
           />
         </Control>
         <Control caption="Seconds">

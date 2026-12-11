@@ -1,18 +1,21 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AlarmView } from './alarm/AlarmView';
 import * as alarmModel from './alarm/model';
 import { Ringer } from './alarm/Ringer';
 import { useAlarms } from './alarm/useAlarms';
 import { AtomicView } from './atomic/AtomicView';
 import { ClockView } from './clock/ClockView';
-import { ACCENTS, THEMES } from './lib/settings';
-import { setSoundEnabled, sounds } from './lib/sound';
+import { ACCENTS } from './lib/settings';
+import { setSound, sounds } from './lib/sound';
 import { useDark } from './lib/useDark';
 import { useIdle } from './lib/useIdle';
 import { usePersisted } from './lib/usePersisted';
 import { useSettings } from './lib/useSettings';
 import { useSwipe } from './lib/useSwipe';
+import { parseLooks } from './presets/model';
+import { StyleSheet } from './presets/StyleSheet';
 import { StopwatchView } from './stopwatch/StopwatchView';
+import { BUILT_IN, isDark, parseThemes, resolveTheme, textOn } from './theme/themes';
 import { TimerView } from './timer/TimerView';
 import { useTimers } from './timer/useTimers';
 import { useMenuBar } from './useMenuBar';
@@ -21,7 +24,6 @@ import { useShortcuts } from './ui/useShortcuts';
 import { UpdateButton } from './UpdateButton';
 import { WorldView } from './world/WorldView';
 
-const THEME_NAMES = { system: 'Auto', light: 'Light', dark: 'Dark' };
 const MODES = ['Clock', 'Atomic', 'Timer', 'Stopwatch', 'Alarm', 'World'] as const;
 type Mode = (typeof MODES)[number];
 
@@ -31,18 +33,25 @@ export function App() {
   const timers = useTimers();
   const alarms = useAlarms();
   useMenuBar(timers, alarms, settings);
-  const dark = useDark(settings.theme);
+  const systemDark = useDark();
+  const [themes, setThemes] = usePersisted('themes', parseThemes);
+  const [looks, setLooks] = usePersisted('looks', parseLooks);
+  const [styling, setStyling] = useState(false);
   const idle = useIdle();
-  const color = ACCENTS[settings.accent]!.color;
-  const body = dark ? '#34343b' : '#e4e1da';
+  const theme = resolveTheme(settings.theme, themes, systemDark);
+  const color = ACCENTS[settings.accent]?.color ?? theme.accent;
+  const body = theme.control;
 
-  setSoundEnabled(settings.sound);
+  setSound(settings.sound, settings.pack);
 
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.theme = dark ? 'dark' : 'light';
+    root.dataset.theme = isDark(theme.bg) ? 'dark' : 'light';
+    root.style.setProperty('--bg', theme.bg);
+    root.style.setProperty('--ink', theme.ink);
     root.style.setProperty('--accent', color);
-  }, [dark, color]);
+    root.style.setProperty('--on-accent', textOn(color));
+  }, [theme.bg, theme.ink, color]);
 
   const go = (next: Mode) => {
     if (next === mode) return;
@@ -50,7 +59,11 @@ export function App() {
     sounds.tap();
   };
   const toggleHours = () => update((s) => ({ hour12: !s.hour12 }));
-  const nextTheme = () => update((s) => ({ theme: THEMES[(THEMES.indexOf(s.theme) + 1) % THEMES.length]! }));
+  const nextTheme = () =>
+    update((s) => {
+      const ids = ['system', ...BUILT_IN.map((t) => t.id), ...themes.map((t) => t.id)];
+      return { theme: ids[(ids.indexOf(s.theme) + 1) % ids.length]!, accent: -1 };
+    });
   const toggleSound = () => update((s) => ({ sound: !s.sound }));
 
   useShortcuts({
@@ -95,16 +108,28 @@ export function App() {
       {mode === 'Timer' && <TimerView timers={timers} {...shared} />}
       {mode === 'Stopwatch' && <StopwatchView {...shared} />}
       {mode === 'Alarm' && <AlarmView alarms={alarms} settings={settings} update={update} />}
-      {mode === 'World' && <WorldView hour12={settings.hour12} color={color} dark={dark} />}
+      {mode === 'World' && <WorldView hour12={settings.hour12} color={color} theme={theme} />}
       <footer className="chrome">
         <span className="version">v{__APP_VERSION__}</span>
         <UpdateButton />
         <nav>
           {text(settings.hour12 ? '12h' : '24h', toggleHours, '12 or 24 hour (H)')}
-          {text(THEME_NAMES[settings.theme], nextTheme, 'Appearance (T)')}
+          {text('Style', () => setStyling(true), 'Themes, faces, sounds and backup (T cycles themes)')}
           {text(settings.sound ? 'Clicks on' : 'Clicks off', toggleSound, 'Click sounds (M). Timers always ring.')}
         </nav>
       </footer>
+      {styling && (
+        <StyleSheet
+          settings={settings}
+          update={update}
+          theme={theme}
+          themes={themes}
+          setThemes={setThemes}
+          looks={looks}
+          setLooks={setLooks}
+          onClose={() => setStyling(false)}
+        />
+      )}
       {alarms.ringing && (
         <Ringer
           key={alarms.ringing.id}
