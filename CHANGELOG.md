@@ -21,6 +21,15 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.3.0 — 2026-12-10
+
+### Added
+
+- **Alarms.** Set a time and a name, repeat on chosen days, and snooze for 9 minutes. For heavy sleepers, make an alarm need a press-and-hold or a quick sum to turn off.
+- **Keep your Mac awake** while an alarm or timer is set. This is on to start with; you can turn it off on the Alarm screen.
+- **World clock.** Up to 12 cities as a grid of clock faces, a list, or a 3D globe you can spin that shows where it is day and night. Drag tiles in the grid to reorder them.
+- **Menu bar countdown.** A running timer counts down at the top of your screen, where you can also pause or reset it.
+
 ## 1.2.0 — 2026-12-10
 
 ### Added

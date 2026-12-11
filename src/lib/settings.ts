@@ -19,9 +19,10 @@ export interface Settings {
   sound: boolean;
   atomicSeconds: boolean;
   atomicMillis: boolean;
+  keepAwake: boolean;
 }
 
-export const DEFAULTS: Settings = { hour12: true, showSeconds: false, theme: 'system', accent: 0, sound: true, atomicSeconds: true, atomicMillis: true };
+export const DEFAULTS: Settings = { hour12: true, showSeconds: false, theme: 'system', accent: 0, sound: true, atomicSeconds: true, atomicMillis: true, keepAwake: true };
 
 /** Reads saved settings, falling back field by field if anything is missing or damaged. */
 export function parseSettings(raw: string | null, defaults: Settings = DEFAULTS): Settings {
@@ -41,5 +42,6 @@ export function parseSettings(raw: string | null, defaults: Settings = DEFAULTS)
     sound: bool(saved.sound, defaults.sound),
     atomicSeconds: bool(saved.atomicSeconds, defaults.atomicSeconds),
     atomicMillis: bool(saved.atomicMillis, defaults.atomicMillis),
+    keepAwake: bool(saved.keepAwake, defaults.keepAwake),
   };
 }

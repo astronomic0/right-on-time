@@ -30,14 +30,21 @@ function sample(x, y) {
   return [13, 13, 15];
 }
 
-function png(size) {
+/** Menu bar icon: black shapes on nothing; macOS colours it to match the bar. */
+function glyph(x, y) {
+  const r = Math.hypot(x - 512, y - 512);
+  const on = (r > 330 && r < 450) || segment(x, y, 512, 512, 512, 300) < 55 || segment(x, y, 512, 512, 660, 600) < 55;
+  return on ? [0, 0, 0] : null;
+}
+
+function png(size, paint = sample) {
   const raw = Buffer.alloc((size * 4 + 1) * size);
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const sum = [0, 0, 0];
       let hits = 0;
       for (let i = 0; i < 9; i++) {
-        const c = sample(((x + ((i % 3) + 0.5) / 3) * 1024) / size, ((y + (Math.floor(i / 3) + 0.5) / 3) * 1024) / size);
+        const c = paint(((x + ((i % 3) + 0.5) / 3) * 1024) / size, ((y + (Math.floor(i / 3) + 0.5) / 3) * 1024) / size);
         if (c) {
           hits++;
           c.forEach((v, k) => (sum[k] += v));
@@ -63,3 +70,5 @@ function png(size) {
 for (const [name, size] of [['icon-1024', 1024], ['icon-512', 512], ['icon-192', 192], ['apple-touch-icon', 180]]) {
   writeFileSync(`public/${name}.png`, png(size));
 }
+writeFileSync('public/trayTemplate.png', png(18, glyph));
+writeFileSync('public/trayTemplate@2x.png', png(36, glyph));

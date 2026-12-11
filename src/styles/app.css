@@ -79,3 +79,55 @@ nav { display: flex; gap: 4px; margin-left: auto; }
   .digit-in { animation: none; }
   .digit-out { display: none; }
 }
+
+.tabs { flex-wrap: nowrap; }
+@media (max-width: 560px) { .tabs { gap: 0; } .tabs .text { padding: 6px; font-size: 12px; } }
+.note { display: flex; justify-content: center; text-align: center; padding: 8px 20px; font-size: 13px; opacity: 0.8; }
+.note label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+input[type='checkbox'] { accent-color: var(--accent); }
+.name, .alarm-time { font: inherit; color: inherit; background: color-mix(in srgb, var(--ink) 8%, transparent); border: 0; border-radius: 999px; padding: 8px 16px; user-select: text; text-align: center; }
+.alarm-time { font-size: clamp(40px, 10vw, 80px); font-weight: 800; border-radius: 24px; }
+.editor { gap: 14px; overflow-y: auto; }
+.alarms, .cities { list-style: none; width: min(520px, 92%); min-height: 0; overflow-y: auto; }
+.alarms li, .cities li { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+.alarm { flex: 1; text-align: left; padding: 8px 4px; }
+.alarm strong { display: block; font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.alarm small, .cities small, .tile small { font-size: 0.45em; }
+.alarm span { font-size: 13px; opacity: 0.6; }
+.alarms .off .alarm { opacity: 0.4; }
+.switch { flex: none; width: 52px; height: 30px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 18%, transparent); position: relative; transition: background 0.2s; }
+.switch::after { content: ''; position: absolute; width: 24px; height: 24px; top: 3px; left: 3px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px #0006; transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.switch[aria-checked='true'] { background: var(--accent); }
+.switch[aria-checked='true']::after { transform: translateX(22px); }
+.ringer { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: var(--bg); -webkit-app-region: no-drag; }
+.ring-time { font-size: min(22vw, 34vh); font-weight: 800; line-height: 1; color: var(--accent); animation: throb 1.2s ease-in-out infinite; }
+.ring-time small { font-size: 0.25em; }
+.ring-label { font-size: 22px; }
+@keyframes throb { 50% { transform: scale(1.04); } }
+.ringer .pill { font-size: 18px; padding: 14px 28px; }
+.ringer label { font-size: 28px; font-weight: 700; }
+.ringer label input { width: 4ch; margin: 0 12px; font: inherit; color: inherit; background: none; border: 0; border-bottom: 3px solid var(--accent); text-align: center; outline: none; }
+.hold { background: linear-gradient(90deg, var(--ink) 50%, var(--accent) 50%) 100% / 200% 100%; touch-action: none; }
+.hold.holding { background-position: 0 0; transition: background-position 3s linear; color: #888; }
+.world { height: 100%; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; width: min(900px, 94%); min-height: 0; overflow-y: auto; margin-block: auto; }
+.tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border-radius: 22px; background: color-mix(in srgb, var(--ink) 6%, transparent); cursor: grab; text-align: center; }
+.tile strong { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tile em, .cities em { font-style: normal; font-size: 12px; opacity: 0.55; }
+.face { width: 76px; height: 76px; }
+.face circle { fill: color-mix(in srgb, var(--ink) 92%, transparent); }
+.face line { stroke: var(--bg); stroke-linecap: round; }
+.face.night circle { fill: color-mix(in srgb, var(--ink) 12%, transparent); }
+.face.night line { stroke: var(--ink); }
+.face line.minute { stroke: var(--accent); }
+.remove { opacity: 0; width: 28px; height: 28px; border-radius: 50%; font-size: 18px; }
+.tile .remove { position: absolute; top: 6px; right: 6px; }
+.tile:hover .remove, .cities li:hover .remove, .remove:focus-visible { opacity: 0.6; }
+.cities li { padding: 10px 4px; }
+.cities li > span { flex: 1; }
+.cities strong, .cities em { display: block; }
+.cities b { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.search { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.globe { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; }
+.globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.pin-label { position: absolute; top: 0; left: 0; margin: -24px 0 0 6px; padding: 2px 8px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 11px; white-space: nowrap; pointer-events: none; opacity: 0; }

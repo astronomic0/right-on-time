@@ -2,6 +2,14 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.3.0 — 2026-12-10
+
+- An alarm stores when it was last armed or handled, and its next time is worked out from that, so time-zone changes are followed.
+- An alarm found more than 15 minutes late (sleep, or the app was quit) is shown as missed rather than rung. The sound stops after ten minutes.
+- Keep awake uses `prevent-app-suspension`: the display can sleep, the Mac will not idle-sleep. A closed lid on battery still sleeps.
+- The globe's coastlines are Natural Earth data (via world-atlas) drawn to a texture at run time; day and night come from a shader using the sun's position, accurate to about a degree. It works offline.
+- The menu bar item mirrors the interface's timers rather than keeping its own.
+
 ## 1.2.0 — 2026-12-10
 
 - Atomic time: the Mac app queries time.apple.com (then time.google.com) over NTP and keeps the sample with the shortest round trip. Browsers cannot use NTP, so the web app uses time.akamai.com over HTTPS. The stated accuracy is half the round trip. It re-syncs every ten minutes and when the window returns.

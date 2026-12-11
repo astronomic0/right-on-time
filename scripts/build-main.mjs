@@ -1,4 +1,8 @@
+import { copyFileSync, mkdirSync } from 'node:fs';
 import { build } from 'esbuild';
+
+mkdirSync('dist/main', { recursive: true });
+for (const icon of ['trayTemplate.png', 'trayTemplate@2x.png']) copyFileSync(`public/${icon}`, `dist/main/${icon}`);
 
 // RT_UPDATE_FEED and RT_AUTO_INSTALL exist only to test the updater locally.
 // They are read at build time, so a released app cannot be redirected.

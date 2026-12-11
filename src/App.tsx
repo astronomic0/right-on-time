@@ -1,4 +1,8 @@
 import { useEffect } from 'react';
+import { AlarmView } from './alarm/AlarmView';
+import * as alarmModel from './alarm/model';
+import { Ringer } from './alarm/Ringer';
+import { useAlarms } from './alarm/useAlarms';
 import { AtomicView } from './atomic/AtomicView';
 import { ClockView } from './clock/ClockView';
 import { ACCENTS, THEMES } from './lib/settings';
@@ -11,18 +15,22 @@ import { useSwipe } from './lib/useSwipe';
 import { StopwatchView } from './stopwatch/StopwatchView';
 import { TimerView } from './timer/TimerView';
 import { useTimers } from './timer/useTimers';
+import { useMenuBar } from './useMenuBar';
 import { Burst } from './ui/Burst';
 import { useShortcuts } from './ui/useShortcuts';
 import { UpdateButton } from './UpdateButton';
+import { WorldView } from './world/WorldView';
 
 const THEME_NAMES = { system: 'Auto', light: 'Light', dark: 'Dark' };
-const MODES = ['Clock', 'Atomic', 'Timer', 'Stopwatch'] as const;
+const MODES = ['Clock', 'Atomic', 'Timer', 'Stopwatch', 'Alarm', 'World'] as const;
 type Mode = (typeof MODES)[number];
 
 export function App() {
   const [settings, update] = useSettings();
   const [mode, setMode] = usePersisted<Mode>('mode', (raw) => MODES.find((m) => m === raw) ?? 'Clock');
   const timers = useTimers();
+  const alarms = useAlarms();
+  useMenuBar(timers, alarms, settings);
   const dark = useDark(settings.theme);
   const idle = useIdle();
   const color = ACCENTS[settings.accent]!.color;
@@ -72,7 +80,7 @@ export function App() {
 
   const shared = { color, body };
   return (
-    <div className={idle && timers.ringing.length === 0 ? 'app idle' : 'app'}>
+    <div className={idle && timers.ringing.length === 0 && mode !== 'Alarm' && mode !== 'World' ? 'app idle' : 'app'}>
       <header>
         <nav className="tabs chrome" aria-label="Mode">
           {MODES.map((name, i) => (
@@ -86,6 +94,8 @@ export function App() {
       {mode === 'Atomic' && <AtomicView settings={settings} update={update} {...shared} />}
       {mode === 'Timer' && <TimerView timers={timers} {...shared} />}
       {mode === 'Stopwatch' && <StopwatchView {...shared} />}
+      {mode === 'Alarm' && <AlarmView alarms={alarms} settings={settings} update={update} />}
+      {mode === 'World' && <WorldView hour12={settings.hour12} color={color} dark={dark} />}
       <footer className="chrome">
         <span className="version">v{__APP_VERSION__}</span>
         <UpdateButton />
@@ -95,6 +105,15 @@ export function App() {
           {text(settings.sound ? 'Clicks on' : 'Clicks off', toggleSound, 'Click sounds (M). Timers always ring.')}
         </nav>
       </footer>
+      {alarms.ringing && (
+        <Ringer
+          key={alarms.ringing.id}
+          alarm={alarms.ringing}
+          hour12={settings.hour12}
+          onSnooze={() => alarms.change(alarms.ringing!.id, alarmModel.snooze)}
+          onDismiss={() => alarms.change(alarms.ringing!.id, alarmModel.dismiss)}
+        />
+      )}
       {timers.ringing.length > 0 && (
         <>
           <Burst key={timers.ringing.map((x) => x.id).join()} color={color} />

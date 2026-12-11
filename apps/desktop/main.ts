@@ -1,6 +1,8 @@
 import path from 'node:path';
-import { app, BrowserWindow, ipcMain, Menu } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, powerSaveBlocker } from 'electron';
+import type { TrayState } from '../../src/shared/tray';
 import { syncTime } from './ntp';
+import { createTray } from './tray';
 import * as updater from './updater';
 
 declare const __AUTO_INSTALL__: boolean;
@@ -12,7 +14,18 @@ let quitting = false;
 function showWindow() {
   if (!window) return createWindow();
   window.show();
+  app.focus({ steal: true });
   window.focus();
+}
+
+let blocker: number | null = null;
+/** Stops the Mac idle-sleeping (the display may still turn off). */
+function keepAwake(on: boolean) {
+  if (on && blocker === null) blocker = powerSaveBlocker.start('prevent-app-suspension');
+  if (!on && blocker !== null) {
+    powerSaveBlocker.stop(blocker);
+    blocker = null;
+  }
 }
 
 function createWindow() {
@@ -102,6 +115,9 @@ if (!app.requestSingleInstanceLock()) {
   void app.whenReady().then(() => {
     createMenu();
     createWindow();
+    const renderTray = createTray(showWindow, (action) => window?.webContents.send('tray:action', action));
+    ipcMain.on('tray:set', (_, state: TrayState) => renderTray(state));
+    ipcMain.on('power:keep-awake', (_, on: unknown) => keepAwake(on === true));
     void updater.check();
     setInterval(() => void updater.check(), DAY);
   });

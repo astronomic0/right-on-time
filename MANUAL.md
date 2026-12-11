@@ -2,7 +2,7 @@
 
 ## Screens
 
-Click **Clock**, **Atomic**, **Timer** or **Stopwatch**, press **1** to **4**, or swipe sideways with two fingers.
+Click **Clock**, **Atomic**, **Timer**, **Stopwatch**, **Alarm** or **World**, press **1** to **6**, or swipe sideways with two fingers.
 
 ## Atomic clock
 
@@ -23,6 +23,20 @@ Timers ring with the window closed, but not if you quit the app or the Mac is as
 ## Stopwatch
 
 **Space** starts and stops, **L** records a lap, **R** resets when stopped. **Copy laps** puts them on the clipboard.
+
+## Alarms
+
+**+ New alarm** sets a time, an optional name, repeat days and how it is turned off. Click an alarm to edit or delete it; the switch turns it on and off. With no days chosen it rings once.
+
+Alarms need the app running (closing the window is fine) and the Mac awake. **Keep this Mac awake** stops it dozing off, but closing the lid or quitting still silences alarms. Check your Mac's volume: the app cannot ring a muted Mac.
+
+## World clock
+
+Type in **Add a city** and pick one. Switch **Grid**, **List** and **Globe** with the buttons or **V**. Drag grid tiles to reorder. On the globe, drag to spin or click a city name to turn to it.
+
+## Menu bar
+
+The clock icon at the top of the screen shows the next timer to finish. Click it to pause or reset timers, see the next alarm, open the app or quit.
 
 ## Clock
 

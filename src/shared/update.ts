@@ -15,4 +15,7 @@ export interface DesktopBridge {
   applyUpdate(): Promise<void>;
   syncTime(): Promise<import('./ntp').TimeSync | null>;
   showWindow(): Promise<void>;
+  setTray(state: import('./tray').TrayState): void;
+  onTrayAction(listener: (action: import('./tray').TrayAction) => void): () => void;
+  setKeepAwake(on: boolean): void;
 }
