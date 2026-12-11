@@ -21,6 +21,15 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.7.0 — 2026-12-10
+
+### Added
+
+- **Time zone planner.** On the World screen, choose Plan and drag through the day to see the time in every city at once.
+- **Best meeting hours.** The planner tells you when everyone is in office hours, or failing that, when everyone is awake.
+- **Day and night map.** Shows where the sun is up at the moment you have picked.
+- **Other days and sharing.** Step to another date, and copy the times to paste into a message.
+
 ## 1.6.0 — 2026-12-10
 
 ### Added

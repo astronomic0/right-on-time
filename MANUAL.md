@@ -58,6 +58,10 @@ Alarms need the app running (closing the window is fine) and the Mac awake. **Ke
 
 Type in **Add a city** and pick one. Switch **Grid**, **List** and **Globe** with the buttons or **V**. Drag grid tiles to reorder. On the globe, drag to spin or click a city name to turn to it.
 
+### Planner
+
+Choose **Plan**. Drag along any city's strip, or use the slider, to pick a time; **‹** and **›** change the date and **Now** goes back. Bright hours are office hours (9 to 5), dim ones are waking hours (7 AM to 10 PM) and grey is night. **Copy times** puts every city's time on the clipboard. The map is hidden in very short windows.
+
 ## Menu bar
 
 The clock icon at the top of the screen shows the next timer to finish. Click it to pause or reset timers, see the next alarm, open the app or quit.

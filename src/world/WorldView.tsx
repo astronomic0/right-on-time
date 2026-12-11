@@ -6,12 +6,13 @@ import { usePersisted } from '../lib/usePersisted';
 import { isDark, type Theme } from '../theme/themes';
 import { useShortcuts } from '../ui/useShortcuts';
 import { CITIES, MAX_CITIES, parseCities, type City } from './cities';
+import { Planner } from './Planner';
 import { compare } from './zones';
 
 // The 3D globe and its map load the first time they are wanted.
 const Globe = lazy(() => import('./Globe').then((m) => ({ default: m.Globe })));
 
-const VIEWS = ['Grid', 'List', 'Globe'] as const;
+const VIEWS = ['Grid', 'List', 'Globe', 'Plan'] as const;
 const HOME = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 function Face({ hour, minute }: { hour: number; minute: number }) {
@@ -127,6 +128,7 @@ export function WorldView({ hour12, color, theme }: { hour12: boolean; color: st
               })}
             </ul>
           )}
+          {view === 'Plan' && <Planner now={now.getTime()} home={HOME} cities={cities} hour12={hour12} color={color} theme={theme} />}
           {view === 'Globe' && (
             <>
               <Suspense fallback={<div className="globe" />}>

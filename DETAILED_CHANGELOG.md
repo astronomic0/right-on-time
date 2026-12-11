@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.7.0 — 2026-12-10
+
+- Office hours are 9:00 to 17:00 and waking hours 7:00 to 22:00, local to each city. An hour counts only if all of it falls inside, which matters in half-hour time zones.
+- The strips cover 24 hours from your midnight, in quarter-hour steps. Daylight saving changes are followed for the date shown.
+- The map's day and night line uses the same sun position as the globe, accurate to about a degree. Map labels that would overlap are left off.
+- In windows under 560 points tall the map is hidden so the times fit.
+
 ## 1.6.0 — 2026-12-10
 
 - A focus session is its own object, separate from timers: a list of parts with one wall-clock end time, so it survives restarts and sleep.
