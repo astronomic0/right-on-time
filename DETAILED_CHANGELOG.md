@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.6.0 — 2026-12-10
+
+- A focus session is its own object, separate from timers: a list of parts with one wall-clock end time, so it survives restarts and sleep.
+- Intervals always run straight through. A Pomodoro waits after each part unless "Start each part by itself" is ticked. If it is, parts that ended while the Mac slept are counted as done.
+- Stats count time in focus and work parts only. A part that is skipped or ended early counts the time spent, unless that was under ten seconds. Only complete focus parts count as pomodoros. The newest 3,000 entries are kept, on your device.
+- Focus is the seventh screen so the existing number keys do not move.
+
 ## 1.5.0 — 2026-12-10
 
 - Shortcuts and swipes are ignored while an alarm editor, a panel or a ringing alarm is open.

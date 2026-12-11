@@ -21,6 +21,16 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.6.0 — 2026-12-10
+
+### Added
+
+- **Focus screen.** Press 7 or click Focus.
+- **Pomodoro.** Focus and break in turns, with a longer break after the last round. Set your own lengths, and choose whether each part starts by itself.
+- **Interval trainer.** Work and rest rounds for exercise, with beeps counting down the last three seconds.
+- **Session stats.** Today's focus and workout time, pomodoros finished, your day streak and the last seven days.
+- **In the menu bar too.** A running session counts down there, where you can pause or end it. Stats are included in your backup file.
+
 ## 1.5.0 — 2026-12-10
 
 ### Added

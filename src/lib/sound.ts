@@ -94,5 +94,9 @@ export const sounds = {
   tap: effect('tap'),
   // Timers and alarms play even with click sounds off.
   step: () => play('step'),
+  count: () => {
+    const ctx = audio();
+    if (ctx) tone(ctx, 0, 880, 0.12, 0.3);
+  },
   ring: (pack?: Pack) => play('ring', pack),
 };

@@ -5,6 +5,8 @@ import { Ringer } from './alarm/Ringer';
 import { useAlarms } from './alarm/useAlarms';
 import { AtomicView } from './atomic/AtomicView';
 import { ClockView } from './clock/ClockView';
+import { FocusView } from './focus/FocusView';
+import { useFocus } from './focus/useFocus';
 import { ACCENTS } from './lib/settings';
 import { setSound, sounds } from './lib/sound';
 import { useDark } from './lib/useDark';
@@ -25,7 +27,7 @@ import { useShortcuts } from './ui/useShortcuts';
 import { UpdateButton } from './UpdateButton';
 import { WorldView } from './world/WorldView';
 
-const MODES = ['Clock', 'Atomic', 'Timer', 'Stopwatch', 'Alarm', 'World'] as const;
+const MODES = ['Clock', 'Atomic', 'Timer', 'Stopwatch', 'Alarm', 'World', 'Focus'] as const;
 type Mode = (typeof MODES)[number];
 
 export function App() {
@@ -33,7 +35,8 @@ export function App() {
   const [mode, setMode] = usePersisted<Mode>('mode', (raw) => MODES.find((m) => m === raw) ?? 'Clock');
   const timers = useTimers();
   const alarms = useAlarms();
-  useMenuBar(timers, alarms, settings);
+  const focus = useFocus();
+  useMenuBar(timers, alarms, focus, settings);
   const systemDark = useDark();
   const [themes, setThemes] = usePersisted('themes', parseThemes);
   const [looks, setLooks] = usePersisted('looks', parseLooks);
@@ -103,7 +106,7 @@ export function App() {
 
   const shared = { color, body };
   return (
-    <div className={idle && timers.ringing.length === 0 && mode !== 'Alarm' && mode !== 'World' ? 'app idle' : 'app'}>
+    <div className={idle && timers.ringing.length === 0 && mode !== 'Alarm' && mode !== 'World' && mode !== 'Focus' ? 'app idle' : 'app'}>
       <header>
         <nav className="tabs chrome" aria-label="Mode">
           {MODES.map((name, i) => (
@@ -120,6 +123,7 @@ export function App() {
         {mode === 'Stopwatch' && <StopwatchView {...shared} />}
         {mode === 'Alarm' && <AlarmView alarms={alarms} settings={settings} update={update} />}
         {mode === 'World' && <WorldView hour12={settings.hour12} color={color} theme={theme} />}
+        {mode === 'Focus' && <FocusView focus={focus} {...shared} />}
       </div>
       <footer className="chrome">
         <span className="version">v{__APP_VERSION__}</span>

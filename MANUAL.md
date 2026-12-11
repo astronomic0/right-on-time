@@ -6,7 +6,7 @@ Press **?** (or click it at the bottom) for the shortcut list and what is new.
 
 ## Screens
 
-Click **Clock**, **Atomic**, **Timer**, **Stopwatch**, **Alarm** or **World**, press **1** to **6**, or swipe sideways with two fingers.
+Click **Clock**, **Atomic**, **Timer**, **Stopwatch**, **Alarm** or **World** or **Focus**, press **1** to **7**, or swipe sideways with two fingers.
 
 ## Atomic clock
 
@@ -28,13 +28,21 @@ Timers ring with the window closed, but not if you quit the app or the Mac is as
 
 **Space** starts and stops, **L** records a lap, **R** resets when stopped. **Copy laps** puts them on the clipboard.
 
+## Focus
+
+Pick **Pomodoro**, **Intervals** or **Stats** (or press **V**). Change the lengths, then press the Start button or **Space**. **Skip** (**N**) moves to the next part and **End** (**R**) stops the session. While a session is on, finish or end it before starting the other kind.
+
+A Pomodoro rings after each part and waits for you, unless **Start each part by itself** is ticked. Intervals run straight through.
+
+**Stats** counts focus and work time, not breaks. Anything under ten seconds is ignored.
+
 ## Style
 
 **Style** at the bottom opens themes, clock faces, sound packs, your saved looks and backup. To make your own theme, pick the closest one, then **+ Make my own from this** and change any color. **T** steps through themes.
 
 **Save look** stores the current theme, face, sounds and time format. Click a saved look to switch to it.
 
-**Export to a file** saves your settings, themes, presets, alarms and cities. **Import a file** replaces them with the file's contents.
+**Export to a file** saves your settings, themes, presets, alarms, cities and focus stats. **Import a file** replaces them with the file's contents.
 
 ## Timer presets and sequences
 
