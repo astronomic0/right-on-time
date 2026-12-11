@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.2.0 — 2026-12-10
+
+- Atomic time: the Mac app queries time.apple.com (then time.google.com) over NTP and keeps the sample with the shortest round trip. Browsers cannot use NTP, so the web app uses time.akamai.com over HTTPS. The stated accuracy is half the round trip. It re-syncs every ten minutes and when the window returns.
+- Timers store their wall-clock end time, so they stay correct through sleep, restarts and updates. A sleeping Mac cannot ring; the timer shows how overdue it is on wake.
+- The ringing sound stops after two minutes; the on-screen alert stays.
+- The window is hidden rather than destroyed on close, with background throttling off.
+
 ## 1.1.0 — 2026-12-10
 
 - Three.js for the dial and button. They draw only while moving, so an idle clock costs no graphics time. If WebGL is unavailable they fall back to flat circles that still work.

@@ -8,6 +8,20 @@ reasoning and technical detail behind each entry, see
 <!--
 Newest release goes at the top, in this shape:
 
+## 1.2.0 — 2026-12-10
+
+### Added
+
+- **Atomic clock.** Time checked against an internet time server, with how far off your own clock is. Show or hide seconds and milliseconds.
+- **Timers.** Turn the dial for minutes, or click the numbers and type a time like 25, 1:30 or 1h 20m. Run up to six at once. After zero they keep counting up so you can see how long ago they ended.
+- **Stopwatch.** Record laps, see the fastest and slowest, and copy them all.
+- **Switch screens** with the names at the top, the number keys 1 to 4, or a two-finger swipe.
+
+### Changed
+
+- **Closing the window now keeps the app running,** so your timers still ring. Press ⌘Q to quit.
+- **The sound button now says "Clicks"** because it only turns off clicks. A finished timer always rings.
+
 ## 1.1.0 — YYYY-MM-DD
 
 ### Added

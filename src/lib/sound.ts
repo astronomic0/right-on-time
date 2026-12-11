@@ -35,7 +35,28 @@ function play(parts: [delay: number, frequency: number, length: number, volume: 
   for (const [delay, frequency, length, volume] of parts) click(ctx.currentTime + delay, frequency, length, volume);
 }
 
+/** Two rising bell notes. Plays even with click sounds off: it is the alarm. */
+function ring() {
+  const ctx = audio();
+  if (!ctx) return;
+  [880, 1318.5].forEach((frequency, i) => {
+    const at = ctx.currentTime + i * 0.18;
+    for (const [multiple, volume] of [[1, 0.4], [2.76, 0.12]] as const) {
+      const tone = ctx.createOscillator();
+      const gain = ctx.createGain();
+      tone.frequency.value = frequency * multiple;
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(volume, at + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.9);
+      tone.connect(gain).connect(ctx.destination);
+      tone.start(at);
+      tone.stop(at + 1);
+    }
+  });
+}
+
 export const sounds = {
+  ring,
   detent: () => play([[0, 3400 + Math.random() * 300, 0.018, 0.5]]),
   press: () => play([[0, 900, 0.05, 0.9], [0.006, 2600, 0.02, 0.4]]),
   release: () => play([[0, 1500, 0.035, 0.55]]),

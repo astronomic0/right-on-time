@@ -10,6 +10,8 @@ const bridge: DesktopBridge = {
   },
   checkForUpdates: () => ipcRenderer.invoke('update:check'),
   applyUpdate: () => ipcRenderer.invoke('update:apply'),
+  syncTime: () => ipcRenderer.invoke('time:sync'),
+  showWindow: () => ipcRenderer.invoke('window:show'),
 };
 
 contextBridge.exposeInMainWorld('desktop', bridge);

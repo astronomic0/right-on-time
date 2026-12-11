@@ -1,21 +1,31 @@
 import { useEffect } from 'react';
-import { Clock } from './clock/Clock';
+import { AtomicView } from './atomic/AtomicView';
+import { ClockView } from './clock/ClockView';
 import { ACCENTS, THEMES } from './lib/settings';
 import { setSoundEnabled, sounds } from './lib/sound';
 import { useDark } from './lib/useDark';
 import { useIdle } from './lib/useIdle';
+import { usePersisted } from './lib/usePersisted';
 import { useSettings } from './lib/useSettings';
-import { Dial } from './three/Dial';
-import { PushButton } from './three/PushButton';
+import { useSwipe } from './lib/useSwipe';
+import { StopwatchView } from './stopwatch/StopwatchView';
+import { TimerView } from './timer/TimerView';
+import { useTimers } from './timer/useTimers';
+import { Burst } from './ui/Burst';
+import { useShortcuts } from './ui/useShortcuts';
 import { UpdateButton } from './UpdateButton';
 
 const THEME_NAMES = { system: 'Auto', light: 'Light', dark: 'Dark' };
+const MODES = ['Clock', 'Atomic', 'Timer', 'Stopwatch'] as const;
+type Mode = (typeof MODES)[number];
 
 export function App() {
   const [settings, update] = useSettings();
+  const [mode, setMode] = usePersisted<Mode>('mode', (raw) => MODES.find((m) => m === raw) ?? 'Clock');
+  const timers = useTimers();
   const dark = useDark(settings.theme);
   const idle = useIdle();
-  const accent = ACCENTS[settings.accent]!;
+  const color = ACCENTS[settings.accent]!.color;
   const body = dark ? '#34343b' : '#e4e1da';
 
   setSoundEnabled(settings.sound);
@@ -23,24 +33,28 @@ export function App() {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = dark ? 'dark' : 'light';
-    root.style.setProperty('--accent', accent.color);
-  }, [dark, accent]);
+    root.style.setProperty('--accent', color);
+  }, [dark, color]);
 
-  const toggleSeconds = () => update((s) => ({ showSeconds: !s.showSeconds }));
+  const go = (next: Mode) => {
+    if (next === mode) return;
+    setMode(next);
+    sounds.tap();
+  };
   const toggleHours = () => update((s) => ({ hour12: !s.hour12 }));
   const nextTheme = () => update((s) => ({ theme: THEMES[(THEMES.indexOf(s.theme) + 1) % THEMES.length]! }));
   const toggleSound = () => update((s) => ({ sound: !s.sound }));
 
-  useEffect(() => {
-    const keys: Record<string, () => void> = { s: toggleSeconds, h: toggleHours, t: nextTheme, m: toggleSound };
-    const down = (e: KeyboardEvent) => {
-      const action = keys[e.key.toLowerCase()];
-      if (!action || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-      action();
-      sounds.tap();
-    };
-    addEventListener('keydown', down);
-    return () => removeEventListener('keydown', down);
+  useShortcuts({
+    h: toggleHours,
+    t: nextTheme,
+    m: toggleSound,
+    escape: timers.silence,
+    ...Object.fromEntries(MODES.map((name, i) => [String(i + 1), () => setMode(name)])),
+  });
+  useSwipe((direction) => {
+    const next = MODES[MODES.indexOf(mode) + direction];
+    if (next) go(next);
   });
 
   const text = (label: string, action: () => void, title: string) => (
@@ -56,39 +70,42 @@ export function App() {
     </button>
   );
 
+  const shared = { color, body };
   return (
-    <div className={idle ? 'app idle' : 'app'}>
-      <div className="drag" />
-      <main>
-        <Clock hour12={settings.hour12} showSeconds={settings.showSeconds} />
-      </main>
-      <div className="controls chrome">
-        <figure>
-          <Dial
-            label="Accent color"
-            count={ACCENTS.length}
-            value={settings.accent}
-            valueText={accent.name}
-            color={accent.color}
-            body={body}
-            onChange={(i) => update(() => ({ accent: i }))}
-          />
-          <figcaption>{accent.name}</figcaption>
-        </figure>
-        <figure>
-          <PushButton label="Show seconds" on={settings.showSeconds} color={accent.color} body={body} onToggle={toggleSeconds} />
-          <figcaption>Seconds</figcaption>
-        </figure>
-      </div>
+    <div className={idle && timers.ringing.length === 0 ? 'app idle' : 'app'}>
+      <header>
+        <nav className="tabs chrome" aria-label="Mode">
+          {MODES.map((name, i) => (
+            <button key={name} className="text" aria-current={name === mode ? 'page' : undefined} title={`${name} (${i + 1})`} onClick={() => go(name)}>
+              {name}
+            </button>
+          ))}
+        </nav>
+      </header>
+      {mode === 'Clock' && <ClockView settings={settings} update={update} {...shared} />}
+      {mode === 'Atomic' && <AtomicView settings={settings} update={update} {...shared} />}
+      {mode === 'Timer' && <TimerView timers={timers} {...shared} />}
+      {mode === 'Stopwatch' && <StopwatchView {...shared} />}
       <footer className="chrome">
         <span className="version">v{__APP_VERSION__}</span>
         <UpdateButton />
         <nav>
           {text(settings.hour12 ? '12h' : '24h', toggleHours, '12 or 24 hour (H)')}
           {text(THEME_NAMES[settings.theme], nextTheme, 'Appearance (T)')}
-          {text(settings.sound ? 'Sound on' : 'Sound off', toggleSound, 'Sound (M)')}
+          {text(settings.sound ? 'Clicks on' : 'Clicks off', toggleSound, 'Click sounds (M). Timers always ring.')}
         </nav>
       </footer>
+      {timers.ringing.length > 0 && (
+        <>
+          <Burst key={timers.ringing.map((x) => x.id).join()} color={color} />
+          <div className="alert" role="alert">
+            <strong>Time’s up</strong>
+            <button className="pill" onClick={timers.silence}>
+              Silence (Esc)
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }

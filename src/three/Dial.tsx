@@ -11,26 +11,25 @@ interface Props {
   valueText: string;
   color: string;
   body: string;
-  onChange: (value: number) => void;
+  /** Called with the number of clicks turned: positive is clockwise. */
+  onTurn: (steps: number) => void;
 }
 
 /** A knurled knob. Drag it round, scroll over it, or use the arrow keys. */
-export function Dial({ label, count, value, valueText, color, body, onChange }: Props) {
+export function Dial({ label, count, value, valueText, color, body, onTurn }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const step = (Math.PI * 2) / count;
   // Unwrapped position, so the knob keeps turning the same way past the end.
   const position = useRef(value);
   const view = useRef<{ invalidate(): void; paint(color: string, body: string): void } | null>(null);
-  const latest = useRef({ value, onChange });
-  latest.current = { value, onChange };
+  const latest = useRef(onTurn);
+  latest.current = onTurn;
 
   const turn = (steps: number) => {
     if (!steps) return;
     position.current += steps;
     sounds.detent();
-    const next = wrap(position.current, count);
-    latest.current = { ...latest.current, value: next };
-    latest.current.onChange(next);
+    latest.current(steps);
     view.current?.invalidate();
   };
 
@@ -145,8 +144,6 @@ export function Dial({ label, count, value, valueText, color, body, onChange }: 
       tabIndex={0}
       role="slider"
       aria-label={label}
-      aria-valuemin={0}
-      aria-valuemax={count - 1}
       aria-valuenow={value}
       aria-valuetext={valueText}
       onKeyDown={(e) => {

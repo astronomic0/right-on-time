@@ -13,4 +13,6 @@ export interface DesktopBridge {
   onUpdateState(listener: (state: UpdateState) => void): () => void;
   checkForUpdates(): Promise<void>;
   applyUpdate(): Promise<void>;
+  syncTime(): Promise<import('./ntp').TimeSync | null>;
+  showWindow(): Promise<void>;
 }

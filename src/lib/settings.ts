@@ -17,9 +17,11 @@ export interface Settings {
   theme: (typeof THEMES)[number];
   accent: number;
   sound: boolean;
+  atomicSeconds: boolean;
+  atomicMillis: boolean;
 }
 
-export const DEFAULTS: Settings = { hour12: true, showSeconds: false, theme: 'system', accent: 0, sound: true };
+export const DEFAULTS: Settings = { hour12: true, showSeconds: false, theme: 'system', accent: 0, sound: true, atomicSeconds: true, atomicMillis: true };
 
 /** Reads saved settings, falling back field by field if anything is missing or damaged. */
 export function parseSettings(raw: string | null, defaults: Settings = DEFAULTS): Settings {
@@ -37,5 +39,7 @@ export function parseSettings(raw: string | null, defaults: Settings = DEFAULTS)
     theme: THEMES.find((t) => t === saved.theme) ?? defaults.theme,
     accent: Number.isInteger(accent) && (accent as number) >= 0 && (accent as number) < ACCENTS.length ? (accent as number) : defaults.accent,
     sound: bool(saved.sound, defaults.sound),
+    atomicSeconds: bool(saved.atomicSeconds, defaults.atomicSeconds),
+    atomicMillis: bool(saved.atomicMillis, defaults.atomicMillis),
   };
 }
