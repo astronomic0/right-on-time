@@ -21,6 +21,15 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.8.0 — 2026-12-10
+
+### Added
+
+- **Dates screen.** Press 8 or click Dates.
+- **Countdowns** to birthdays, trips and deadlines, with an optional time and a yearly repeat.
+- **Date calculator.** See how long it is between two dates, or what date it will be after adding days, weeks, months or years.
+- **Sun and moon.** Sunrise, sunset, hours of daylight and the moon's phase for any city in the list, on any date. Works offline and never asks for your location.
+
 ## 1.7.0 — 2026-12-10
 
 ### Added

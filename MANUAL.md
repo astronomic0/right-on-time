@@ -6,7 +6,7 @@ Press **?** (or click it at the bottom) for the shortcut list and what is new.
 
 ## Screens
 
-Click **Clock**, **Atomic**, **Timer**, **Stopwatch**, **Alarm** or **World** or **Focus**, press **1** to **7**, or swipe sideways with two fingers.
+Click **Clock**, **Atomic**, **Timer**, **Stopwatch**, **Alarm** or **World**, **Focus** or **Dates**, press **1** to **8**, or swipe sideways with two fingers.
 
 ## Atomic clock
 
@@ -36,13 +36,23 @@ A Pomodoro rings after each part and waits for you, unless **Start each part by 
 
 **Stats** counts focus and work time, not breaks. Anything under ten seconds is ignored.
 
+## Dates
+
+**V** steps through the three tabs.
+
+**Countdowns:** **+ New countdown** takes a name, a date, an optional time and **Every year**. The soonest is shown large. Click any one to change or delete it. Countdowns do not ring.
+
+**Calculator:** measures the gap between two dates, or adds to and subtracts from one. Weekdays are Monday to Friday after the earlier date, up to and including the later one; holidays are not known.
+
+**Sun and moon:** pick a city and a date. Times are in that city's time zone.
+
 ## Style
 
 **Style** at the bottom opens themes, clock faces, sound packs, your saved looks and backup. To make your own theme, pick the closest one, then **+ Make my own from this** and change any color. **T** steps through themes.
 
 **Save look** stores the current theme, face, sounds and time format. Click a saved look to switch to it.
 
-**Export to a file** saves your settings, themes, presets, alarms, cities and focus stats. **Import a file** replaces them with the file's contents.
+**Export to a file** saves your settings, themes, presets, alarms, cities, countdowns and focus stats. **Import a file** replaces them with the file's contents.
 
 ## Timer presets and sequences
 

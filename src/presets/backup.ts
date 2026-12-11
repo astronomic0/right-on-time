@@ -1,4 +1,5 @@
 import { parseAlarms } from '../alarm/model';
+import { parseEvents } from '../dates/events';
 import { parseConfig, parseFocus } from '../focus/model';
 import { parseSettings } from '../lib/settings';
 import { parseThemes } from '../theme/themes';
@@ -20,6 +21,7 @@ const SECTIONS: Record<string, (raw: unknown, now: number) => unknown> = {
   cities: (raw) => parseCities(raw, 'UTC'),
   focus: (raw) => ({ ...parseFocus(raw), session: null, done: null }),
   'focus-config': parseConfig,
+  events: parseEvents,
 };
 
 export function makeBackup(read: (key: string) => string | null): string {

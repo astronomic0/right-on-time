@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.8.0 — 2026-12-10
+
+- Dates are counted as calendar days, so clock changes never shift a result. Adding months keeps the day of the month where it exists.
+- A yearly event on 29 February falls on 28 February in other years.
+- Countdowns show on screen only; they do not ring. Use an alarm for that.
+- Sun times use the standard sunrise equation and moon phase the main terms of Meeus's formula, both worked out on your device. Expect a few minutes' difference from official tables, more near the poles or with hills on the horizon.
+
 ## 1.7.0 — 2026-12-10
 
 - Office hours are 9:00 to 17:00 and waking hours 7:00 to 22:00, local to each city. An hour counts only if all of it falls inside, which matters in half-hour time zones.

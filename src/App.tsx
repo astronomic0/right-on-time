@@ -5,6 +5,7 @@ import { Ringer } from './alarm/Ringer';
 import { useAlarms } from './alarm/useAlarms';
 import { AtomicView } from './atomic/AtomicView';
 import { ClockView } from './clock/ClockView';
+import { DatesView } from './dates/DatesView';
 import { FocusView } from './focus/FocusView';
 import { useFocus } from './focus/useFocus';
 import { ACCENTS } from './lib/settings';
@@ -27,7 +28,7 @@ import { useShortcuts } from './ui/useShortcuts';
 import { UpdateButton } from './UpdateButton';
 import { WorldView } from './world/WorldView';
 
-const MODES = ['Clock', 'Atomic', 'Timer', 'Stopwatch', 'Alarm', 'World', 'Focus'] as const;
+const MODES = ['Clock', 'Atomic', 'Timer', 'Stopwatch', 'Alarm', 'World', 'Focus', 'Dates'] as const;
 type Mode = (typeof MODES)[number];
 
 export function App() {
@@ -106,7 +107,7 @@ export function App() {
 
   const shared = { color, body };
   return (
-    <div className={idle && timers.ringing.length === 0 && mode !== 'Alarm' && mode !== 'World' && mode !== 'Focus' ? 'app idle' : 'app'}>
+    <div className={idle && timers.ringing.length === 0 && mode !== 'Alarm' && mode !== 'World' && mode !== 'Focus' && mode !== 'Dates' ? 'app idle' : 'app'}>
       <header>
         <nav className="tabs chrome" aria-label="Mode">
           {MODES.map((name, i) => (
@@ -124,6 +125,7 @@ export function App() {
         {mode === 'Alarm' && <AlarmView alarms={alarms} settings={settings} update={update} />}
         {mode === 'World' && <WorldView hour12={settings.hour12} color={color} theme={theme} />}
         {mode === 'Focus' && <FocusView focus={focus} {...shared} />}
+        {mode === 'Dates' && <DatesView hour12={settings.hour12} />}
       </div>
       <footer className="chrome">
         <span className="version">v{__APP_VERSION__}</span>
