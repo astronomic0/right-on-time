@@ -8,8 +8,8 @@ export function useShortcuts(keys: Record<string, () => void>) {
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement;
       if (target.tagName === 'INPUT') return;
-      // Nothing else should react while an alarm is on screen.
-      if (document.querySelector('.ringer, .scrim')) return;
+      // Nothing else reacts while an alarm, a panel or a half-written alarm is on screen.
+      if (document.querySelector('.ringer, .scrim, .editor')) return;
       if ((e.key === ' ' || e.key === 'Enter') && target.tagName === 'BUTTON') return;
       const action = keys[e.key.toLowerCase()];
       if (!action) return;

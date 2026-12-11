@@ -4,6 +4,7 @@ import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import land from 'world-atlas/land-110m.json';
 import type { City } from './cities';
+import { spread } from './labels';
 import { unwrap } from './land';
 import { subsolarPoint } from './zones';
 
@@ -163,15 +164,19 @@ export function Globe({ cities, focus, color, dark, ocean, land: ground, label }
         pins.add(pin);
       }
       renderer.render(scene, camera);
-      list.forEach((c) => {
-        const tag = labels.current.get(c.name);
-        if (!tag) return;
+      const spots = list.map((c) => {
         const point = onSphere(c.lat, c.lon, 1.02).applyEuler(globe.rotation);
         const facing = point.z > 0.3;
         point.project(camera);
-        tag.style.opacity = facing ? '1' : '0';
-        tag.style.transform = `translate(${((point.x + 1) / 2) * element.clientWidth}px, ${((1 - point.y) / 2) * element.clientHeight}px)`;
+        return { name: c.name, facing, x: ((point.x + 1) / 2) * element.clientWidth, y: ((1 - point.y) / 2) * element.clientHeight };
       });
+      for (const tag of labels.current.values()) tag.style.opacity = '0';
+      for (const spot of spread(spots.filter((s) => s.facing))) {
+        const tag = labels.current.get(spot.name);
+        if (!tag) continue;
+        tag.style.opacity = '1';
+        tag.style.transform = `translate(${spot.x}px, ${spot.y}px)`;
+      }
     };
     draw();
 

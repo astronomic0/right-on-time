@@ -1,6 +1,8 @@
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { app, BrowserWindow, ipcMain, Menu, powerSaveBlocker } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, powerSaveBlocker, screen } from 'electron';
 import type { TrayState } from '../../src/shared/tray';
+import { usableBounds } from './bounds';
 import { syncTime } from './ntp';
 import { createTray } from './tray';
 import * as updater from './updater';
@@ -28,12 +30,32 @@ function keepAwake(on: boolean) {
   }
 }
 
+const boundsFile = () => path.join(app.getPath('userData'), 'window.json');
+
+function savedBounds() {
+  try {
+    return usableBounds(JSON.parse(readFileSync(boundsFile(), 'utf8')), screen.getAllDisplays().map((d) => d.workArea));
+  } catch {
+    return null; // First launch.
+  }
+}
+
+function saveBounds() {
+  if (!window || window.isFullScreen() || window.isMinimized()) return;
+  try {
+    writeFileSync(boundsFile(), JSON.stringify(window.getBounds()));
+  } catch {
+    // Not worth interrupting anything over.
+  }
+}
+
 function createWindow() {
   window = new BrowserWindow({
     width: 980,
     height: 640,
     minWidth: 420,
     minHeight: 480,
+    ...savedBounds(),
     titleBarStyle: 'hiddenInset',
     backgroundColor: '#0d0d0f',
     show: false,
@@ -51,6 +73,7 @@ function createWindow() {
   window.once('ready-to-show', () => window?.show());
   // Closing only hides the window, so running timers still ring. Quit with ⌘Q.
   window.on('close', (event) => {
+    saveBounds();
     if (quitting) return;
     event.preventDefault();
     const current = window!;

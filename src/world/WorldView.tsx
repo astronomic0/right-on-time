@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { clockParts } from '../clock/format';
 import { useNow } from '../clock/useNow';
 import { sounds } from '../lib/sound';
@@ -6,8 +6,10 @@ import { usePersisted } from '../lib/usePersisted';
 import { isDark, type Theme } from '../theme/themes';
 import { useShortcuts } from '../ui/useShortcuts';
 import { CITIES, MAX_CITIES, parseCities, type City } from './cities';
-import { Globe } from './Globe';
 import { compare } from './zones';
+
+// The 3D globe and its map load the first time they are wanted.
+const Globe = lazy(() => import('./Globe').then((m) => ({ default: m.Globe })));
 
 const VIEWS = ['Grid', 'List', 'Globe'] as const;
 const HOME = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -127,7 +129,9 @@ export function WorldView({ hour12, color, theme }: { hour12: boolean; color: st
           )}
           {view === 'Globe' && (
             <>
-              <Globe cities={cities} focus={cities.find((c) => c.name === focus) ?? cities[0]} color={color} dark={isDark(theme.bg)} ocean={theme.ocean} land={theme.land} label={(c) => `${c.name} ${read(c).time}`} />
+              <Suspense fallback={<div className="globe" />}>
+                <Globe cities={cities} focus={cities.find((c) => c.name === focus) ?? cities[0]} color={color} dark={isDark(theme.bg)} ocean={theme.ocean} land={theme.land} label={(c) => `${c.name} ${read(c).time}`} />
+              </Suspense>
               <div className="chips">
                 {cities.map((c) => (
                   <button key={c.name} className="chip" onClick={() => setFocus(c.name)}>

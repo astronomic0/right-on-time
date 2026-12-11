@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.5.0 — 2026-12-10
+
+- Shortcuts and swipes are ignored while an alarm editor, a panel or a ringing alarm is open.
+- The help panel reads its notes from CHANGELOG.md at build time, so there is one source.
+- Window bounds are kept in the app's data folder and restored only if the title area is still on a connected screen.
+- The globe and map data are a separate chunk.
+
 ## 1.4.0 — 2026-12-10
 
 - A sequence is a timer carrying a list of steps. Each step starts exactly when the previous one ended, so a sleeping Mac catches up on wake. Only the last step rings; earlier ones chime.

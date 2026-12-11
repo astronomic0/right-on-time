@@ -20,6 +20,7 @@ import { TimerView } from './timer/TimerView';
 import { useTimers } from './timer/useTimers';
 import { useMenuBar } from './useMenuBar';
 import { Burst } from './ui/Burst';
+import { HelpSheet } from './ui/HelpSheet';
 import { useShortcuts } from './ui/useShortcuts';
 import { UpdateButton } from './UpdateButton';
 import { WorldView } from './world/WorldView';
@@ -36,7 +37,9 @@ export function App() {
   const systemDark = useDark();
   const [themes, setThemes] = usePersisted('themes', parseThemes);
   const [looks, setLooks] = usePersisted('looks', parseLooks);
-  const [styling, setStyling] = useState(false);
+  const [panel, setPanel] = useState<'style' | 'help' | null>(null);
+  /** Which way the next screen slides in. */
+  const [from, setFrom] = useState(1);
   const idle = useIdle();
   const theme = resolveTheme(settings.theme, themes, systemDark);
   const color = ACCENTS[settings.accent]?.color ?? theme.accent;
@@ -53,9 +56,14 @@ export function App() {
     root.style.setProperty('--on-accent', textOn(color));
   }, [theme.bg, theme.ink, color]);
 
+  const show = (next: Mode) => {
+    if (next === mode) return;
+    setFrom(MODES.indexOf(next) > MODES.indexOf(mode) ? 1 : -1);
+    setMode(next);
+  };
   const go = (next: Mode) => {
     if (next === mode) return;
-    setMode(next);
+    show(next);
     sounds.tap();
   };
   const toggleHours = () => update((s) => ({ hour12: !s.hour12 }));
@@ -70,8 +78,10 @@ export function App() {
     h: toggleHours,
     t: nextTheme,
     m: toggleSound,
+    ',': () => setPanel('style'),
+    '?': () => setPanel('help'),
     escape: timers.silence,
-    ...Object.fromEntries(MODES.map((name, i) => [String(i + 1), () => setMode(name)])),
+    ...Object.fromEntries(MODES.map((name, i) => [String(i + 1), () => show(name)])),
   });
   useSwipe((direction) => {
     const next = MODES[MODES.indexOf(mode) + direction];
@@ -103,22 +113,26 @@ export function App() {
           ))}
         </nav>
       </header>
-      {mode === 'Clock' && <ClockView settings={settings} update={update} {...shared} />}
-      {mode === 'Atomic' && <AtomicView settings={settings} update={update} {...shared} />}
-      {mode === 'Timer' && <TimerView timers={timers} {...shared} />}
-      {mode === 'Stopwatch' && <StopwatchView {...shared} />}
-      {mode === 'Alarm' && <AlarmView alarms={alarms} settings={settings} update={update} />}
-      {mode === 'World' && <WorldView hour12={settings.hour12} color={color} theme={theme} />}
+      <div key={mode} className="screen" style={{ '--from': from } as React.CSSProperties}>
+        {mode === 'Clock' && <ClockView settings={settings} update={update} {...shared} />}
+        {mode === 'Atomic' && <AtomicView settings={settings} update={update} {...shared} />}
+        {mode === 'Timer' && <TimerView timers={timers} {...shared} />}
+        {mode === 'Stopwatch' && <StopwatchView {...shared} />}
+        {mode === 'Alarm' && <AlarmView alarms={alarms} settings={settings} update={update} />}
+        {mode === 'World' && <WorldView hour12={settings.hour12} color={color} theme={theme} />}
+      </div>
       <footer className="chrome">
         <span className="version">v{__APP_VERSION__}</span>
         <UpdateButton />
         <nav>
           {text(settings.hour12 ? '12h' : '24h', toggleHours, '12 or 24 hour (H)')}
-          {text('Style', () => setStyling(true), 'Themes, faces, sounds and backup (T cycles themes)')}
+          {text('Style', () => setPanel('style'), 'Themes, faces, sounds and backup (,)')}
           {text(settings.sound ? 'Clicks on' : 'Clicks off', toggleSound, 'Click sounds (M). Timers always ring.')}
+          {text('?', () => setPanel('help'), 'Shortcuts and what’s new (?)')}
         </nav>
       </footer>
-      {styling && (
+      {panel === 'help' && <HelpSheet onClose={() => setPanel(null)} />}
+      {panel === 'style' && (
         <StyleSheet
           settings={settings}
           update={update}
@@ -127,7 +141,7 @@ export function App() {
           setThemes={setThemes}
           looks={looks}
           setLooks={setLooks}
-          onClose={() => setStyling(false)}
+          onClose={() => setPanel(null)}
         />
       )}
       {alarms.ringing && (

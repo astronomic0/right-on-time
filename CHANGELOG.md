@@ -21,6 +21,26 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.5.0 — 2026-12-10
+
+### Added
+
+- **Help panel.** Press ? to see every keyboard shortcut and what is new in your version.
+- **Screens slide** in as you switch between them.
+- **The window remembers** its size and position.
+- **Comma opens Style.**
+
+### Changed
+
+- **"Up to date" now fades away** after a few seconds.
+- **Faster start.** The globe loads only when you first open it.
+- **Less motion** everywhere if your Mac is set to reduce motion.
+
+### Fixed
+
+- **Half-written alarms and sequences** are no longer lost if you press a number key or swipe.
+- **Globe labels** for nearby cities no longer cover each other.
+
 ## 1.4.0 — 2026-12-10
 
 ### Added

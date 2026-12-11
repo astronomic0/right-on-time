@@ -15,12 +15,21 @@ function DesktopUpdate() {
     return unsubscribe;
   }, []);
 
+  // "Up to date" is worth a glance, not a permanent label.
+  const [stale, setStale] = useState(false);
+  useEffect(() => {
+    setStale(false);
+    if (state.status !== 'current') return;
+    const timer = setTimeout(() => setStale(true), 6000);
+    return () => clearTimeout(timer);
+  }, [state]);
+
   const apply = () => void window.desktop!.applyUpdate();
   switch (state.status) {
     case 'checking':
       return <span>Checking for updates…</span>;
     case 'current':
-      return <span>Up to date</span>;
+      return stale ? null : <span>Up to date</span>;
     case 'downloading':
       return <span>Downloading v{state.version}…</span>;
     case 'ready':

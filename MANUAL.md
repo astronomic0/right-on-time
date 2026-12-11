@@ -1,5 +1,9 @@
 # Manual
 
+## Help
+
+Press **?** (or click it at the bottom) for the shortcut list and what is new.
+
 ## Screens
 
 Click **Clock**, **Atomic**, **Timer**, **Stopwatch**, **Alarm** or **World**, press **1** to **6**, or swipe sideways with two fingers.
