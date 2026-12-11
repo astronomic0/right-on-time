@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { isNewer, readRelease } from '../src/shared/release';
 import { notesFor } from '../scripts/release-notes.mjs';
@@ -37,5 +38,12 @@ describe('notesFor', () => {
   });
   it('fails when the entry is missing', () => {
     expect(() => notesFor(log, '9.9.9')).toThrow();
+  });
+});
+
+describe('CHANGELOG.md', () => {
+  it('has release notes for the current version', () => {
+    const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
+    expect(notesFor(readFileSync('CHANGELOG.md', 'utf8'), version)).not.toBe('');
   });
 });

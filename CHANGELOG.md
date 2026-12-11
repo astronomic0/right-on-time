@@ -8,6 +8,19 @@ reasoning and technical detail behind each entry, see
 <!--
 Newest release goes at the top, in this shape:
 
+## X.Y.Z — YYYY-MM-DD
+
+### Added
+
+- **Short headline.** One or two plain sentences about what you can now do.
+
+### Changed
+
+### Fixed
+
+Leave out any section that has nothing in it.
+-->
+
 ## 1.2.0 — 2026-12-10
 
 ### Added
@@ -21,19 +34,6 @@ Newest release goes at the top, in this shape:
 
 - **Closing the window now keeps the app running,** so your timers still ring. Press ⌘Q to quit.
 - **The sound button now says "Clicks"** because it only turns off clicks. A finished timer always rings.
-
-## 1.1.0 — YYYY-MM-DD
-
-### Added
-
-- **Short headline.** One or two plain sentences about what you can now do.
-
-### Changed
-
-### Fixed
-
-Leave out any section that has nothing in it.
--->
 
 ## 1.1.0 — 2026-12-10
 
