@@ -248,3 +248,45 @@ input[type='date'].name, input[type='time'].name { padding-block: 6px; }
 .moon path { fill: var(--ink); }
 @media (max-height: 580px) { .panel { gap: 6px; } .moon { width: 64px; height: 64px; } }
 .joiner { align-self: center; padding: 0 4px; font-weight: 700; }
+
+.fun { height: 100%; justify-content: safe center; }
+.board { flex: 0 1 300px; min-height: 90px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(760px, 94%); }
+.player { container-type: inline-size; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 28px; background: color-mix(in srgb, var(--ink) 7%, transparent); touch-action: none; transition: background-color 0.15s, transform 0.12s; }
+.player:active { transform: scale(0.98); }
+.player.turn { background: var(--accent); color: var(--on-accent); }
+.player.flagged { background: var(--ink); color: var(--bg); }
+.player strong { font-size: min(calc(150cqw / var(--length, 4)), 16vh); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.player span { font-size: 12px; opacity: 0.7; }
+.pendulum { flex: 0 1 130px; min-height: 0; display: flex; justify-content: center; container-type: size; width: 100%; }
+.pendulum div { position: relative; width: 4px; height: 96cqh; align-self: flex-end; border-radius: 2px; background: color-mix(in srgb, var(--ink) 35%, transparent); transform-origin: 50% 100%; }
+.pendulum i { position: absolute; top: 8%; left: -9px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); }
+.beats { display: flex; gap: 8px; }
+.beats i { width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.beats i.first { box-shadow: 0 0 0 2px var(--accent); }
+.beats i.lit { background: var(--accent); }
+.lungs { flex: 0 1 280px; min-height: 60px; width: 100%; display: grid; place-items: center; container-type: size; }
+.lungs > * { grid-area: 1 / 1; }
+.lungs i { width: 100cqmin; height: 100cqmin; border-radius: 50%; background: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: inset 0 0 0 3px var(--accent); }
+.lungs b { font-size: 24cqmin; font-weight: 800; font-variant-numeric: tabular-nums; }
+.preview { flex: 0 1 260px; min-height: 90px; width: min(460px, 90%); display: flex; border-radius: 24px; overflow: hidden; background: color-mix(in srgb, var(--ink) 6%, transparent); container-type: size; }
+.saver { position: fixed; inset: 0; z-index: 2; display: flex; background: var(--bg); cursor: none; container-type: size; -webkit-app-region: no-drag; }
+/* The faces measure their container, so the preview and the full screen match. */
+.drift { flex: 1; display: grid; place-items: center; overflow: hidden; animation: drift-x 47s ease-in-out infinite alternate; }
+.drift > div { text-align: center; animation: drift-y 31s ease-in-out infinite alternate; }
+.drift strong { display: block; font-size: min(22cqw, 44cqh); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.drift span { font-size: min(4cqw, 8cqh); opacity: 0.6; }
+@keyframes drift-x { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+@keyframes drift-y { from { transform: translateY(-14cqh); } to { transform: translateY(14cqh); } }
+.orbit { margin: auto; width: 90cqmin; height: 90cqmin; fill: var(--ink); }
+.orbit .track { fill: none; stroke: var(--ink); stroke-opacity: 0.12; stroke-width: 1; }
+.orbit .second circle:last-child { fill: var(--accent); }
+.words { margin: auto; padding: 0 6cqw; text-align: center; font-size: min(10cqw, 18cqh); font-weight: 800; line-height: 1.15; text-wrap: balance; }
+.day { margin: auto; width: 76%; display: flex; flex-direction: column; align-items: center; gap: 3cqh; }
+.day strong { font-size: min(24cqw, 40cqh); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.day .track { width: 100%; height: 4cqh; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.day .track i { display: block; height: 100%; background: var(--accent); }
+.day > span:last-child { font-size: min(4cqw, 8cqh); opacity: 0.6; }
+@media (max-height: 580px) { .pendulum { flex-basis: 70px; } }
+/* Nine tabs: tighten up, and in narrow windows sit below the Mac's window buttons. */
+@media (max-width: 720px) { header { height: 58px; padding-top: 18px; } }
+@media (max-width: 560px) { .tabs { gap: 0; } .tabs .text { padding: 5px 4px; font-size: 11.5px; } }

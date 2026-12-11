@@ -10,7 +10,7 @@ export function useSwipe(move: (direction: 1 | -1) => void) {
     let quiet = 0;
     const wheel = (e: WheelEvent) => {
       // Swiping must not throw away something half-written.
-      if (document.querySelector('.scrim, .editor, .ringer')) return;
+      if (document.querySelector('.scrim, .editor, .ringer, .saver')) return;
       if (!(e.target as Element).closest('main') || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       clearTimeout(quiet);
       // Wait for the trackpad's momentum to end before accepting another swipe.

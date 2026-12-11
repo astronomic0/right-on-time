@@ -21,6 +21,21 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.9.0 — 2026-12-10
+
+### Added
+
+- **Fun screen.** Press 9 or click Fun.
+- **Chess clock.** Two big clocks you tap after each move, with six common time controls.
+- **Metronome.** Turn the dial or tap along to set the tempo, with an accent on the first beat of each bar.
+- **Breathing timer.** A circle that grows and shrinks to pace your breathing, in four patterns.
+- **Screensaver.** Four full-screen clock faces, which can also start by themselves when the Clock screen is left alone.
+
+### Fixed
+
+- **Keyboard shortcuts** are no longer occasionally missed while something on screen is moving.
+- **Narrow windows** keep the screen names clear of the window buttons.
+
 ## 1.8.0 — 2026-12-10
 
 ### Added

@@ -2,6 +2,14 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.9.0 — 2026-12-10
+
+- A chess game pauses when you leave its tab and is not kept after quitting. The chosen time control is.
+- Metronome clicks are booked ahead on the audio clock, so a busy screen does not make them uneven. It stops when you leave its tab, and clicks even with click sounds off.
+- A breathing session ends on a whole breath, so it can run a little past the chosen length. Its cue sound follows the click setting.
+- The screensaver starts by itself only on the Clock screen, closes for a ringing timer or alarm, and does not stop the Mac from sleeping its display.
+- Shortcut listeners are attached once. Re-attaching them on every redraw could drop a key.
+
 ## 1.8.0 — 2026-12-10
 
 - Dates are counted as calendar days, so clock changes never shift a result. Adding months keeps the day of the month where it exists.

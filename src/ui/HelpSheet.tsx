@@ -3,7 +3,7 @@ import changelog from '../../CHANGELOG.md?raw';
 import { notesFor } from '../lib/changelog';
 
 const SHORTCUTS: [keys: string, does: string][] = [
-  ['1 – 8', 'Switch screen'],
+  ['1 – 9', 'Switch screen'],
   ['H', '12 or 24 hour'],
   ['T', 'Next theme'],
   [',', 'Open Style'],
@@ -11,12 +11,15 @@ const SHORTCUTS: [keys: string, does: string][] = [
   ['?', 'This panel'],
   ['S', 'Seconds (Clock, Atomic)'],
   ['I', 'Milliseconds (Atomic)'],
-  ['Space', 'Start or pause (Timer, Stopwatch, Focus)'],
+  ['Space', 'Start or pause (Timer, Stopwatch, Focus, Fun)'],
   ['Return', 'Type a timer length'],
-  ['R', 'Reset, end (Focus), sync (Atomic)'],
+  ['R', 'Reset, end (Focus, Fun), sync (Atomic)'],
   ['L', 'Lap'],
   ['N', 'Skip a part (Focus)'],
-  ['V', 'Next view (World, Focus, Dates)'],
+  ['V', 'Next view (World, Focus, Dates, Fun)'],
+  ['P', 'Pause a chess game'],
+  ['B', 'Tap a tempo (Metronome)'],
+  ['↑ ↓', 'Tempo (Metronome)'],
   ['Esc', 'Silence a timer, close a panel'],
 ];
 

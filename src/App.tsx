@@ -8,6 +8,9 @@ import { ClockView } from './clock/ClockView';
 import { DatesView } from './dates/DatesView';
 import { FocusView } from './focus/FocusView';
 import { useFocus } from './focus/useFocus';
+import { FunView } from './fun/FunView';
+import { parseSaver } from './fun/model';
+import { Saver } from './fun/Saver';
 import { ACCENTS } from './lib/settings';
 import { setSound, sounds } from './lib/sound';
 import { useDark } from './lib/useDark';
@@ -28,8 +31,10 @@ import { useShortcuts } from './ui/useShortcuts';
 import { UpdateButton } from './UpdateButton';
 import { WorldView } from './world/WorldView';
 
-const MODES = ['Clock', 'Atomic', 'Timer', 'Stopwatch', 'Alarm', 'World', 'Focus', 'Dates'] as const;
+const MODES = ['Clock', 'Atomic', 'Timer', 'Stopwatch', 'Alarm', 'World', 'Focus', 'Dates', 'Fun'] as const;
 type Mode = (typeof MODES)[number];
+/** Screens where the controls fade away when left alone. */
+const FADES: Mode[] = ['Clock', 'Atomic', 'Timer', 'Stopwatch'];
 
 export function App() {
   const [settings, update] = useSettings();
@@ -45,6 +50,23 @@ export function App() {
   /** Which way the next screen slides in. */
   const [from, setFrom] = useState(1);
   const idle = useIdle();
+  const [saver, setSaver] = usePersisted('saver', parseSaver);
+  const [saving, setSaving] = useState(false);
+  const away = useIdle(Math.max(1, saver.after) * 60_000);
+  const alerting = timers.ringing.length > 0 || !!alarms.ringing;
+
+  useEffect(() => {
+    if (away && saver.after && mode === 'Clock' && !panel && !alerting) setSaving(true);
+  }, [away]);
+  // A ringing timer or alarm always comes first.
+  useEffect(() => {
+    if (alerting) setSaving(false);
+  }, [alerting]);
+  const startSaver = () => {
+    setSaving(true);
+    // Not available everywhere; covering the window is enough there.
+    void document.documentElement.requestFullscreen?.().catch(() => {});
+  };
   const theme = resolveTheme(settings.theme, themes, systemDark);
   const color = ACCENTS[settings.accent]?.color ?? theme.accent;
   const body = theme.control;
@@ -107,7 +129,7 @@ export function App() {
 
   const shared = { color, body };
   return (
-    <div className={idle && timers.ringing.length === 0 && mode !== 'Alarm' && mode !== 'World' && mode !== 'Focus' && mode !== 'Dates' ? 'app idle' : 'app'}>
+    <div className={idle && timers.ringing.length === 0 && FADES.includes(mode) ? 'app idle' : 'app'}>
       <header>
         <nav className="tabs chrome" aria-label="Mode">
           {MODES.map((name, i) => (
@@ -126,6 +148,7 @@ export function App() {
         {mode === 'World' && <WorldView hour12={settings.hour12} color={color} theme={theme} />}
         {mode === 'Focus' && <FocusView focus={focus} {...shared} />}
         {mode === 'Dates' && <DatesView hour12={settings.hour12} />}
+        {mode === 'Fun' && <FunView hour12={settings.hour12} saver={saver} setSaver={setSaver} startSaver={startSaver} {...shared} />}
       </div>
       <footer className="chrome">
         <span className="version">v{__APP_VERSION__}</span>
@@ -150,6 +173,7 @@ export function App() {
           onClose={() => setPanel(null)}
         />
       )}
+      {saving && !alerting && <Saver face={saver.face} hour12={settings.hour12} onClose={() => setSaving(false)} />}
       {alarms.ringing && (
         <Ringer
           key={alarms.ringing.id}

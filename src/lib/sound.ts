@@ -49,6 +49,26 @@ function tone(ctx: AudioContext, delay: number, from: number, length: number, vo
   source.stop(at + length + 0.02);
 }
 
+/** The raw audio clock, for the metronome, which books its clicks ahead of time. */
+export function audioContext(): AudioContext {
+  audio();
+  return context!;
+}
+
+/** One metronome click at an exact audio time. Plays even with click sounds off. */
+export function beat(at: number, accent: boolean): AudioScheduledSourceNode {
+  const ctx = audioContext();
+  const source = ctx.createOscillator();
+  const gain = ctx.createGain();
+  source.frequency.value = accent ? 1760 : 1175;
+  gain.gain.setValueAtTime(accent ? 0.6 : 0.35, at);
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.05);
+  source.connect(gain).connect(ctx.destination);
+  source.start(at);
+  source.stop(at + 0.06);
+  return source;
+}
+
 type Name = 'detent' | 'press' | 'release' | 'tap' | 'step' | 'ring';
 type Voice = (ctx: AudioContext) => void;
 

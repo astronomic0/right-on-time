@@ -1,7 +1,7 @@
 {
   "name": "right-on-time",
   "productName": "Right on Time",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "A minimal, tactile clock app.",
   "author": "astronomic0",
   "private": true,

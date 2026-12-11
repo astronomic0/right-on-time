@@ -6,7 +6,7 @@ A minimal, tactile clock app for Mac and the web.
 **Mac:** [latest release](https://github.com/astronomic0/right-on-time/releases/latest)
 
 So far: a clock, an atomic clock, timers, a stopwatch, alarms and a world
-clock with a 3D globe and time zone planner, Pomodoro and interval training with stats, date countdowns and calculator, sun and moon times, plus a menu bar countdown, timer sequences, presets, custom themes and three
+clock with a 3D globe and time zone planner, Pomodoro and interval training with stats, date countdowns and calculator, sun and moon times, a chess clock, metronome, breathing timer and screensaver faces, plus a menu bar countdown, timer sequences, presets, custom themes and three
 sound packs. It has tactile 3D controls, and a look you can make your own. See [`PLAN.md`](./PLAN.md) for what is coming and
 [`CHANGELOG.md`](./CHANGELOG.md) for what has changed.
 
